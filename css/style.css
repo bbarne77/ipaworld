@@ -1,778 +1,1130 @@
-/* ==========================================================================
-   1. СБРОС И ГЛОБАЛЬНЫЕ СТИЛИ
-   ========================================================================== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html, body {
-    height: 100%;
-    width: 100%;
-    overflow-x: hidden; /* Разрешаем вертикальный скролл, но убираем горизонтальный */
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #ffffff;
-}
-
-body {
-    background: linear-gradient(135deg, #001f3f, #004080, #0072ff);
-    background-attachment: fixed;
-    background-size: cover;
-    line-height: 1.5;
-}
-
-
-.mode-switch-container {
-    margin-top: 15px;
-    align-self: center;
-    width: max-content;
-}
-.switch-wrapper { background: rgba(0, 0, 0, 0.4); padding: 4px; border-radius: 14px; display: flex; gap: 4px; border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); }
-.switch-btn { padding: 8px 20px; border-radius: 10px; border: none; background: transparent; color: rgba(255, 255, 255, 0.6); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
-.switch-btn.active { background: linear-gradient(135deg, #00c6ff, #0072ff); color: #fff; box-shadow: 0 4px 12px rgba(0, 114, 255, 0.3); }
-
-
-/* ==========================================================================
-   2. ШАПКА (HEADER)
-   ========================================================================== */
-.site-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 56px;
-    background-color: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(10px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-}
-
-.header-content {
-    width: 100%;
-    max-width: 480px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 16px;
-    gap: 12px;
-}
-
-.logo-img {
-    height: 32px;
-    width: 32px;
-    border-radius: 8px;
-    object-fit: cover;
-}
-
-.logo-text {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    background: linear-gradient(90deg, #00bfff, #1e90ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 8px rgba(30, 144, 255, 0.5);
-    animation: pulse 2s ease-in-out infinite;
-}
-
-/* ==========================================================================
-   3. СЕКЦИИ И ЗАГОЛОВКИ
-   ========================================================================== */
-
-main {
-    display: flex;
-    flex-direction: column;
-}
-
-.section-title {
-    margin-top: 72px;
-    text-align: center;
-    animation: fadeInUp 1s ease-out forwards;
-    opacity: 0;
-}
-
-.section-title h2 {
-    display: inline-block;
-    padding: 8px 24px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 12px;
-    font-size: 22px;
-    font-weight: 600;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(4px);
-    letter-spacing: 0.5px;
-    text-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
-}
-
-/* ==========================================================================
-   4. ГОРИЗОНТАЛЬНЫЙ СКРОЛЛ И КАРТОЧКИ
-   ========================================================================== */
-.card-scroll {
-    margin-top: 20px;
-    padding: 0 16px 20px 24px;
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 24px;
-    gap: 16px;
-    -webkit-overflow-scrolling: touch;
-    animation: fadeInUp 1.3s ease-out forwards;
-    opacity: 0;
-    animation-delay: 0.2s;
-}
-
-.card-scroll::-webkit-scrollbar {
-    display: none;
-}
-
-.card {
-    min-width: 280px;
-    max-width: 280px;
-    min-height: 200px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 20px;
-    scroll-snap-align: start;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 12px 16px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 0 8px rgba(255, 255, 255, 0.05);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card-content-wrapper {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-    justify-content: flex-start;
-}
-
-.card-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 8px;
-}
-
-.card-header::before, .card-header::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
-.card-header h3 {
-    font-size: 22px;
-    font-weight: 600;
-    margin: 0;
-    white-space: nowrap;
-}
-
-.card-content {
-    width: calc(100% + 32px);
-    margin: 0 -16px;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 0 0 12px 12px;
-    padding: 10px 16px;
-    text-align: center;
-    font-size: 14.5px;
-}
-
-.card-content p { font-weight: 500; }
-
-.card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 6px;
-}
-
-.card-price {
-    font-size: 16px;
-    font-weight: 700;
-    color: #00ff99;
-}
-
-.card-btn {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    background: linear-gradient(135deg, #00c6ff, #0072ff);
-    border: none;
-    border-radius: 8px;
-    color: #fff;
-    font-size: 14.5px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: transform 0.2s ease;
-}
-
-.card-btn:active { transform: scale(0.96); }
-
-/* ==========================================================================
-   5. ИНФО-БАННЕР И КАРУСЕЛЬ ИКОНОК
-   ========================================================================== */
-.info-banner {
-    max-width: 90%;
-    margin: 20px auto;
-    padding: 16px 20px;
-    background: rgba(255, 255, 255, 0.07);
-    border-radius: 14px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.08);
-    text-align: center;
-    animation: fadeInUp 1s ease forwards;
-}
-
-.icon-carousel-container {
-    width: 100%;
-    margin: 0 auto 16px;
-    overflow: hidden;
-    position: relative;
-}
-
-.icon-carousel-inner {
-    display: flex;
-    width: 200%;
-    animation: scrollIcons 15s linear infinite;
-    align-items: center;
-}
-
-.icon-carousel-image {
-    width: 55px;
-    height: 55px;
-    margin: 0 10px;
-    flex-shrink: 0;
-    border-radius: 12px;
-}
-
-.info-text-container {
-    padding: 8px 10px 12px;
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 6px;
-    margin-bottom: 14px;
-}
-
-.info-text {
-    font-size: 16.5px;
-    line-height: 1.6;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-    margin-bottom: 14px;
-}
-
-.info-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.info-btn {
-    padding: 10px 20px;
-    background: linear-gradient(135deg, #00c6ff, #0072ff);
-    color: #fff;
-    text-decoration: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    transition: transform 0.2s ease;
-    box-shadow: 0 4px 10px rgba(0, 198, 255, 0.25);
-}
-
-.info-btn.alt {
-    background: linear-gradient(135deg, #00ff99, #00c6ff);
-    box-shadow: 0 4px 10px rgba(0, 255, 153, 0.25);
-}
-
-/* ==========================================================================
-   6. ПОМОЩЬ (ПУЗЫРЕК И МЕНЮ)
-   ========================================================================== */
-.help-bubble {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(2px);
-    border: 1px solid rgba(79, 216, 255, 0.4);
-    box-shadow: 0 0 8px rgba(79, 216, 255, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    cursor: pointer;
-    animation: floatBubble 1.6s ease-in-out infinite;
-}
-
-.question-mark {
-    color: #4fd8ff;
-    font-size: 22px;
-    font-weight: bold;
-    text-shadow: 0 0 6px #4fd8ff;
-    animation: pulseMark 1.2s ease-in-out infinite;
-}
-
-.help-menu {
-    position: fixed;
-    bottom: 80px;
-    right: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 12px;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-    z-index: 999;
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.3s ease;
-}
-
-.help-menu.show {
-    visibility: visible;
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.help-menu-btn {
-    padding: 10px 14px;
-    color: #fff;
-    text-decoration: none;
-    font-size: 15px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.1);
-    transition: background 0.2s ease;
-}
-
-/* ==========================================================================
-   7. МОДАЛЬНЫЕ ОКНА
-   ========================================================================== */
-.modal, .info-modal {
-    display: none;
-    position: fixed;
-    z-index: 3000;
-    left: 0; top: 0;
-    width: 100%; height: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(5px);
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.modal.active, .info-modal.active { display: flex; }
-
-.modal-content, .info-modal-content {
-    background-color: #2c2c2e;
-    color: #fff;
-    padding: 30px;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    width: 90%;
-    max-width: 400px;
-    text-align: center;
-    position: relative;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
-    animation: modalPopUp 0.3s ease-out;
-    max-height: 90vh;
-    overflow-y: auto;
-}
-
-.modal-title { font-size: 24px; color: #00c6ff; font-weight: 700; margin-bottom: 10px; }
-.modal-btn { flex: 1; padding: 12px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.2s; border: none; }
-.modal-btn.confirm-btn { background: linear-gradient(135deg, #00c6ff, #0072ff); color: #fff; }
-
-/* ==========================================================================
-   8. ФУТЕР
-   ========================================================================== */
-.site-footer {
-    width: 100%;
-    height: 36px;
-    background-color: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(6px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* ==========================================================================
-   9. АНИМАЦИИ
-   ========================================================================== */
-@keyframes fadeInUp {
-    from { transform: translateY(30px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-}
-
-@keyframes pulse {
-    0%, 100% { text-shadow: 0 0 6px rgba(0, 255, 255, 0.4); }
-    50% { text-shadow: 0 0 10px rgba(0, 255, 255, 0.8); }
-}
-
-@keyframes scrollIcons {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-}
-
-@keyframes floatBubble {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-}
-
-@keyframes pulseMark {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
-}
-
-@keyframes modalPopUp {
-    from { transform: scale(0.9); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-}
-.section-title {
-    margin-top: 72px;
-    text-align: center;
-    animation: fadeInUp 1s ease-out forwards;
-    opacity: 0;
-}
-.section-title h2 {
-    display: inline-block;
-    padding: 8px 24px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 12px;
-    font-size: 22px;
-    font-weight: 600;
-    color: #ffffff;
-    background: rgba(0, 0, 0, 0.4);
-    letter-spacing: 0.5px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    text-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(4px);
-}
-
-/* 📄 Стили для модального окна */
-.info-modal {
-    display: none;
-    position: fixed;
-    z-index: 2000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(5px);
-    padding: 20px;
-}
-.info-modal.active {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.info-modal-content {
-    background-color: rgba(25, 25, 25, 0.9);
-    color: #fff;
-    margin: auto;
-    padding: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-    width: 90%;
-    max-width: 400px;
-    text-align: center;
-    position: relative;
-    animation: modalFadeIn 0.3s ease-out;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-    max-height: 90vh;
-    overflow-y: auto;
-}
-.info-modal-content h3 {
-    font-size: 22px;
-    margin-bottom: 12px;
-    color: #00e6ff;
-    text-shadow: 0 0 8px rgba(0, 230, 255, 0.5);
-}
-.info-modal-content p,
-.info-modal-content ul {
-    font-size: 15px;
-    line-height: 1.5;
-    text-align: left;
-}
-.info-modal-content ul {
-    list-style: none;
-    padding: 0;
-    margin-top: 10px;
-}
-.info-modal-content ul li::before {
-    content: "•";
-    color: #00e6ff;
-    font-size: 1.2em;
-    font-weight: bold;
-    display: inline-block;
-    width: 1em;
-    margin-left: -1em;
-}
-.info-modal-close-btn {
-    color: #aaa;
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    font-size: 32px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: transform 0.2s ease, color 0.2s ease;
-}
-.info-modal-close-btn:hover,
-.info-modal-close-btn:focus {
-    color: #fff;
-    transform: rotate(90deg);
-    text-decoration: none;
-}
-@keyframes modalFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-/* Стили для пошаговой навигации */
-.info-modal-content .step-container {
-    padding: 0;
-    text-align: left;
-}
-.info-modal-content .step {
-    animation: fadeIn 0.5s ease-out forwards;
-    margin-bottom: 20px;
-}
-.info-modal-content .step.hidden {
-    display: none;
-}
-.info-modal-content .step strong {
-    color: #00e6ff;
-    display: block;
-    font-size: 1.1em;
-    margin-bottom: 10px;
-}
-.info-modal-content .step img {
-    width: 100%;
-    max-width: 250px;
-    height: auto;
-    display: block;
-    margin: 15px auto;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-}
-.info-modal-content .step-buttons {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-    gap: 10px;
-}
-.info-modal-content .step-buttons button {
-    padding: 10px 15px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease;
-    flex: 1;
-}
-.info-modal-content .step-buttons .next-step-btn {
-    background-color: #0072ff;
-    color: #fff;
-}
-.info-modal-content .step-buttons .prev-step-btn {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-.info-modal-content .step-buttons .close-modal-btn {
-    background-color: #ff4500;
-    color: #fff;
-}
-.info-modal-content .step-buttons button:active {
-    transform: scale(0.96);
-}
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-@keyframes scroll-icons {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(-50%);
-    }
-}
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 3000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(5px);
-    align-items: center;
-    justify-content: center;
-}
-
-.modal.active {
-    display: flex;
-}
-
-.modal-content {
-    background-color: #2c2c2e;
-    color: #fff;
-    margin: auto;
-    padding: 30px;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    width: 90%;
-    max-width: 380px;
-    text-align: center;
-    position: relative;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
-    animation: modalPopUp 0.3s ease-out;
-}
-
-/* Новые стили для заголовка и описания */
-.modal-title {
-    font-size: 24px;
-    margin-bottom: 10px; /* Уменьшил отступ */
-    color: #00c6ff;
-    font-weight: 700; /* Сделал жирнее */
-}
-
-.modal-description {
-    font-size: 15px;
-    line-height: 1.5;
-    color: #e0e0e0;
-    margin-bottom: 20px; /* Увеличил отступ */
-}
-
-.modal-info {
-    font-size: 14px;
-    line-height: 1.4;
-    color: #ccc;
-    background-color: rgba(255, 255, 255, 0.05); /* Добавил легкий фон */
-    padding: 10px;
-    border-radius: 8px;
-    margin-bottom: 20px; /* Отступ до кнопок */
-}
-
-.modal-info strong {
-    color: #ff4d4d;
-}
-
-.modal-footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 15px; /* Уменьшил отступ */
-}
-
-.modal-btn {
-    flex: 1;
-    padding: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.modal-btn.cancel-btn {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.modal-btn.confirm-btn {
-    background: linear-gradient(135deg, #00c6ff, #0072ff);
-    color: #fff;
-}
-
-.modal-btn:active {
-    transform: scale(0.98);
-}
-
-.close-btn {
-    color: #aaa;
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    font-size: 30px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.close-btn:hover {
-    color: #fff;
-    transform: rotate(90deg);
-}
-
-@keyframes modalPopUp {
-    from {
-        transform: scale(0.9);
-        opacity: 0;
-    }
-    to {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-/* ===== Футер ===== */
-.site-footer {
-  width: 100%;
-  height: 36px;
-  background-color: rgba(0, 0, 0, 0.4); /* полупрозрачный тёмный фон */
-  backdrop-filter: blur(6px); /* мягкое размытие */
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 500;
-  border-top: 1px solid rgba(255, 255, 255, 0.1); /* тонкая светлая линия */
-  position: relative;
-  margin-top: -10px; /* можно регулировать выше/ниже */
-}
-
-.vpn {
-    display: none;
-    align-self: center;
-}
-
-.info-vpn {
-    display: none;
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#f5f8ff;background:#05080d;line-height:1.45;overflow-x:hidden}a{color:inherit;text-decoration:none}.container{width:min(1200px,calc(100% - 48px));margin:auto}.bg-glow{position:fixed;pointer-events:none;filter:blur(80px);border-radius:50%;z-index:-1}.bg-glow-1{width:420px;height:420px;right:5%;top:100px;background:#0866ff;opacity:.18}.bg-glow-2{width:300px;height:300px;left:-130px;top:50%;background:#103a82;opacity:.12}.site-header{height:72px;position:sticky;top:0;z-index:1000;background:rgba(5,8,13,.76);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.035)}.header-content{width:min(1200px,calc(100% - 48px));height:100%;margin:auto;display:flex;align-items:center;gap:40px}.brand{display:flex;align-items:center;gap:9px}.logo-img{width:32px;height:32px;border-radius:9px;object-fit:cover}.logo-text{font-size:17px;font-weight:800}.brand-sub{font-size:9px;color:#74849a}.desktop-nav{display:flex;gap:32px;font-size:12px;color:#aab7c8}.desktop-nav a:hover{color:#fff}.telegram-top{margin-left:auto;background:linear-gradient(135deg,#268aff,#0967f5);padding:11px 19px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 8px 28px rgba(13,105,255,.25);transition:.25s}.telegram-top:hover,.primary-btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(13,105,255,.4)}.hero{min-height:545px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;padding:45px 0 20px}.hero-copy{padding-left:8px}.eyebrow{display:inline-flex;padding:7px 13px;border-radius:999px;background:#0d1929;border:1px solid rgba(62,130,220,.22);color:#aabbd0;font-size:11px;margin-bottom:16px}.hero h1{font-size:54px;line-height:1.02;letter-spacing:-2.8px;font-weight:800}.hero h1 span{color:#1978ff}.hero-lead{color:#99a8bb;font-size:16px;max-width:540px;margin:17px 0 23px}.hero-features{display:flex;gap:27px;margin-bottom:27px}.hero-feature{display:flex;align-items:center;gap:8px;color:#c0cad8;font-size:11px}.hero-feature b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#62aaff;background:linear-gradient(145deg,#102c50,#09192d);border:1px solid rgba(52,130,255,.34);font-size:19px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 24px rgba(15,103,255,.10);flex:0 0 40px}.hero-feature-icon svg{width:22px;height:22px;display:block;filter:drop-shadow(0 0 7px rgba(83,163,255,.35))}.hero-feature:nth-child(2) .hero-feature-icon{color:#6db2ff}.hero-feature:nth-child(3) .hero-feature-icon{color:#68adff}.hero-actions{display:flex;gap:12px}.primary-btn{padding:14px 25px;background:linear-gradient(135deg,#2589ff,#0864ee);border-radius:999px;font-size:12px;font-weight:750;box-shadow:0 8px 28px rgba(12,100,255,.3);transition:.25s}.primary-btn span{margin-left:13px;font-size:16px}.secondary-btn{padding:13px 22px;border-radius:999px;background:#121a26;border:1px solid rgba(151,183,220,.16);font-size:12px;font-weight:750;color:#f5f8ff}.hero-art{height:450px;position:relative;display:flex;align-items:center;justify-content:center}.ring{position:absolute;border:2px solid rgba(68,143,255,.58);border-radius:50%;box-shadow:0 0 32px rgba(25,111,255,.22)} .ring-a{width:440px;height:220px;transform:rotate(-25deg);animation:ringFloatA 10s ease-in-out infinite alternate;will-change:transform}.ring-b{width:430px;height:190px;transform:rotate(31deg);opacity:.5;animation:ringFloatB 13s ease-in-out infinite alternate;will-change:transform}@keyframes ringFloatA{0%{transform:translate(-18px,-10px) rotate(-25deg) scale(.98)}35%{transform:translate(8px,12px) rotate(-18deg) scale(1.03)}70%{transform:translate(22px,-2px) rotate(-30deg) scale(1.01)}100%{transform:translate(-5px,18px) rotate(-21deg) scale(1.04)}}@keyframes ringFloatB{0%{transform:translate(20px,14px) rotate(31deg) scale(1.02)}30%{transform:translate(-10px,-5px) rotate(37deg) scale(.97)}65%{transform:translate(-25px,10px) rotate(27deg) scale(1.04)}100%{transform:translate(8px,-14px) rotate(34deg) scale(.99)}}.device{position:absolute;width:295px;height:385px;border-radius:28px;background:linear-gradient(145deg,#213754,#070c13 60%,#182a42);border:1px solid rgba(155,194,241,.32);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-10deg)}.device-back{right:90px;top:30px}.certificate-plate{position:absolute;width:325px;height:215px;right:65px;top:110px;border-radius:22px;background:linear-gradient(145deg,#18263c,#080e16 68%);border:1px solid rgba(157,195,240,.42);box-shadow:0 28px 70px rgba(0,0,0,.65),0 0 42px rgba(24,111,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-7deg);z-index:2}
+.apple-mark{font-size:38px;margin-bottom:4px}.cert-name{font-size:17px;letter-spacing:2px}.cert-subtitle{font-size:9px;letter-spacing:1.4px;color:#8294ab}.cert-seal{position:absolute;right:19px;bottom:16px;width:46px;height:46px;border:2px solid rgba(160,196,240,.3);border-radius:50%;display:grid;place-items:center;color:#8bb8ef}.float-tag{position:absolute;padding:11px 14px;background:rgba(9,17,28,.88);border:1px solid rgba(122,169,229,.17);border-radius:14px;backdrop-filter:blur(15px);font-size:11px;z-index:3}.float-tag span{font-size:9px;color:#8298b1}.tag-iphone{top:50px;left:40px}.tag-ipad{right:0;bottom:68px}.art-caption{position:absolute;right:0;top:80px;color:#304664;font-size:10px;letter-spacing:4px;line-height:1.6}.pricing{padding:8px 0 30px}.section-heading.center{text-align:center}.section-heading h2{font-size:28px;letter-spacing:-.7px}.section-heading p{font-size:13px;color:#8796a9;margin-top:5px}.cards-grid.certs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:27px}.product-card{position:relative;min-height:300px;padding:17px 15px 15px;display:flex;flex-direction:column;border-radius:18px;background:linear-gradient(145deg,#111b29,#09101a);border:1px solid rgba(125,165,215,.14);transition:.25s;overflow:hidden}.product-card:hover{transform:translateY(-4px);border-color:rgba(57,135,255,.42)}.product-card.featured{border-color:#1977ff;box-shadow:0 0 30px rgba(18,104,255,.12)}.popular{position:absolute;right:12px;top:12px;background:#197dff;border-radius:999px;padding:4px 9px;font-size:9px;font-weight:700}.product-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#0c203c;border:1px solid rgba(56,132,255,.2);color:#54a1ff;font-size:20px;margin-bottom:10px}.product-icon.purple{background:#211334;color:#ad7cff}.product-card h3{font-size:15px}.product-desc{font-size:10px;color:#8999ac;min-height:34px;margin:4px 0 11px}.product-card ul{list-style:none;display:grid;gap:5px;font-size:9px;color:#aab7c8}.product-card li:before{content:"✦";color:#4d9cff;margin-right:6px}.price{font-size:20px;font-weight:800;margin-top:auto;padding:15px 0 9px}.card-btn{display:flex;align-items:center;justify-content:center;padding:9px;border-radius:999px;background:#12253e;border:1px solid rgba(91,148,220,.18);font-size:11px;font-weight:700;transition:.25s}.card-btn:hover{background:#1375f7}.card-btn span{margin-left:8px}.benefits{padding:27px 27px 30px;border-radius:20px;background:linear-gradient(145deg,#101a28,#080e16);border:1px solid rgba(125,165,215,.14);box-shadow:0 20px 60px rgba(0,0,0,.16)}.benefits .section-heading h2{font-size:29px;letter-spacing:-.8px}.benefits .section-heading p{font-size:14px;color:#8b9db4;margin-top:6px}.benefit-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:24px;align-items:stretch}.benefit{padding:12px 18px 8px;border-right:1px solid rgba(122,163,213,.08);min-height:175px}.benefit-icon{width:54px;height:54px;border-radius:13px;background:linear-gradient(145deg,#0e2d52,#0b1b30);border:1px solid rgba(57,137,255,.3);display:grid;place-items:center;color:#69adff;font-size:24px;margin-bottom:14px;box-shadow:0 8px 25px rgba(19,104,255,.08)}.benefit-icon.bank-icon{background:linear-gradient(145deg,#087b55,#14b86e);color:#fff;border-color:rgba(104,255,184,.35)}.benefit-icon.purple{background:linear-gradient(145deg,#4d16a8,#9b38ff);color:#fff;border-color:rgba(196,126,255,.35)}.benefit h3{font-size:15px;line-height:1.2}.benefit p{font-size:11px;line-height:1.35;color:#7e90a6;margin-top:7px;max-width:150px}.how{display:grid;grid-template-columns:1fr 280px;gap:28px;padding:28px 0 34px;align-items:center}.steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;margin-top:22px}.step-item{display:flex;align-items:center;gap:11px}.step-item>span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid #1878ff;background:#09182b;color:#6fb0ff;box-shadow:0 0 24px rgba(20,107,255,.17);font-size:14px}.step-item b{font-size:11px;display:block}.step-item small{font-size:9px;color:#7c8ea5}.steps i{font-style:normal;color:#3c79bc}.help-card{padding:17px;border-radius:17px;background:linear-gradient(145deg,#102542,#081423);border:1px solid rgba(50,132,255,.32)}.help-icon{width:34px;height:34px;border-radius:10px;background:#177bff;display:grid;place-items:center;margin-bottom:9px}.help-card b{font-size:12px}.help-card p{font-size:9px;color:#8292a7;margin:4px 0 11px}.help-card a{display:block;text-align:center;background:#1578ff;border-radius:999px;padding:9px;font-size:10px;font-weight:700}.social{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;padding-bottom:43px}.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.review{padding:13px;border-radius:15px;background:#0c1520;border:1px solid rgba(124,164,213,.12)}.review-top{display:flex;gap:8px;align-items:center}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#a6b9ce,#4b5d71);font-size:11px}.review-top b{display:block;font-size:10px}.review-top small{font-size:8px;color:#72859b}.stars{font-size:11px;color:#ffd24c;letter-spacing:2px;margin:9px 0 6px}.review p{font-size:9px;color:#aebac9}.outline-btn{display:inline-flex;margin-top:11px;padding:9px 15px;border-radius:999px;border:1px solid rgba(61,136,235,.28);background:#0e1c2c;font-size:10px}.faq-list{display:grid;gap:5px;margin-top:16px}.faq-list details{background:#0c1520;border:1px solid rgba(124,164,213,.1);border-radius:9px}.faq-list summary{list-style:none;padding:9px 12px;cursor:pointer;font-size:9px;color:#c5cfdb;display:flex;justify-content:space-between}.faq-list summary::-webkit-details-marker{display:none}.faq-list details p{padding:0 12px 10px;font-size:8.5px;color:#7d8ea3}.vpn{padding:70px 0;min-height:500px}.site-footer{border-top:1px solid rgba(130,170,220,.1);background:#04080d}.footer-inner{width:min(1200px,calc(100% - 48px));min-height:82px;margin:auto;display:flex;align-items:center;gap:30px}.footer-brand{display:flex;align-items:center;gap:8px}.footer-brand img{width:30px;height:30px;border-radius:8px}.footer-brand b{font-size:14px}.footer-brand small{display:block;color:#6d7d91;font-size:8px}.footer-nav{display:flex;gap:26px;margin:auto;color:#8190a3;font-size:9px}.footer-bottom{width:min(1200px,calc(100% - 48px));margin:auto;padding:12px 0;border-top:1px solid rgba(255,255,255,.035);display:flex;justify-content:space-between;color:#63748a;font-size:8px}.help-bubble{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border-radius:50%;background:#1478ff;display:grid;place-items:center;z-index:900;box-shadow:0 8px 30px rgba(16,104,255,.35)}.help-menu{position:fixed;right:20px;bottom:70px;background:#0d1622;border:1px solid rgba(115,160,210,.15);border-radius:14px;padding:8px;display:none;z-index:901}.help-menu-btn{display:block;padding:8px 12px;font-size:10px}.modal.active{display:flex !important;}
+.modal[aria-hidden="false"]{display:flex !important;}
+.modal,.info-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);z-index:2000;align-items:center;justify-content:center;padding:20px}.modal-content,.info-modal-content{width:min(450px,100%);position:relative;padding:26px;border-radius:20px;background:#0c1521;border:1px solid rgba(80,142,225,.25);box-shadow:0 30px 90px rgba(0,0,0,.6)}.close-btn,.info-modal-close-btn{position:absolute;right:18px;top:12px;color:#7f90a5;font-size:22px;cursor:pointer}.modal-title{font-size:19px}.modal-description{font-size:11px;color:#93a1b3;margin-top:7px}.modal-info{font-size:9px;color:#728399;margin:15px 0}.modal-footer{display:flex;gap:8px}.modal-btn{flex:1;padding:10px;border-radius:11px;text-align:center;background:#122033;border:1px solid rgba(100,150,210,.18);font-size:10px}.confirm-btn{background:#1678ff;border-color:#1678ff}.info-modal-content h3{font-size:17px;margin-bottom:9px}.info-modal-content div{font-size:10px;color:#95a5b8}@media(max-width:1050px){.cards-grid.certs{grid-template-columns:repeat(3,1fr)}.benefit-grid{grid-template-columns:repeat(3,1fr)}.benefit{border-right:0}.section-heading h2{font-size:21px}}
+
+/* v6 polish: clean certificate icons + roulette reviews */
+.product-icon{flex:0 0 auto;position:relative;overflow:hidden}
+.product-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-instant svg{fill:currentColor;stroke:none;width:20px;height:20px}
+.icon-super svg{fill:currentColor;stroke:none;width:21px;height:21px}
+.icon-budget{color:#65b0ff}
+.icon-pair{color:#74b7ff}
+.icon-ipad{color:#72b7ff}
+.icon-super{background:linear-gradient(145deg,#21153c,#151025);color:#bd8cff;border-color:rgba(173,124,255,.25)}
+
+.reviews-carousel{position:relative;overflow:hidden;margin-top:16px;padding:2px 0 8px}
+.reviews-carousel:before,.reviews-carousel:after{content:"";position:absolute;top:0;bottom:0;width:55px;z-index:2;pointer-events:none}
+.reviews-carousel:before{left:0;background:linear-gradient(90deg,#05080d,transparent)}
+.reviews-carousel:after{right:0;background:linear-gradient(270deg,#05080d,transparent)}
+.reviews-track{display:flex;width:max-content;gap:10px;animation:reviewsRoulette 18s linear infinite}
+.reviews-carousel:hover .reviews-track{animation-play-state:paused}.reviews-track{will-change:transform}
+.reviews-track .review{width:235px;flex:0 0 235px}
+@keyframes reviewsRoulette{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
+@media(max-width:700px), (max-device-width:700px){
+  .reviews-track .review{width:calc(86vw);flex-basis:calc(86vw)}
+  .reviews-track{gap:9px;animation-duration:20s}
+  .reviews-carousel:before,.reviews-carousel:after{width:25px}
+}
+
+/* v10 — expanded review marquee */
+.reviews-section{display:block;padding-bottom:48px}
+.reviews-heading{text-align:center;margin-bottom:22px}
+.reviews-heading h2{font-size:32px;letter-spacing:-1px}
+.reviews-heading h2 span{color:#2587ff}
+.reviews-heading p{font-size:13px;color:#8495aa;margin-top:7px}
+.reviews-marquee{position:relative;overflow:hidden;width:calc(100% + 48px);margin-left:-24px;padding:4px 0 8px}
+.reviews-marquee:before,.reviews-marquee:after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:4;pointer-events:none}
+.reviews-marquee:before{left:0;background:linear-gradient(90deg,#05080d 10%,rgba(5,8,13,0))}
+.reviews-marquee:after{right:0;background:linear-gradient(270deg,#05080d 10%,rgba(5,8,13,0))}
+.reviews-row{display:flex;width:max-content;gap:14px;margin-bottom:14px;will-change:transform}
+.reviews-row:last-child{margin-bottom:0}
+.row-one{animation:reviewRowLeft 38s linear infinite}
+.row-two{animation:reviewRowRight 42s linear infinite}
+.reviews-marquee:hover .reviews-row{animation-play-state:paused}
+.reviews-row .review{width:290px;min-height:190px;flex:0 0 290px;padding:18px;border-radius:17px;background:linear-gradient(145deg,#0e1724,#09111c);border:1px solid rgba(86,139,201,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.02);transition:.2s}
+.reviews-row .review:hover{border-color:rgba(49,132,255,.45);transform:translateY(-2px)}
+.reviews-row .review-top{gap:11px}
+.reviews-row .avatar{width:40px;height:40px;font-size:15px;font-weight:700;background:linear-gradient(145deg,#172b48,#0a1524);border:1px solid rgba(60,140,255,.18);color:#d9e7ff;text-transform:uppercase}
+.avatar-a{background:linear-gradient(145deg,#6f2bff,#2f1c75)!important}.avatar-b{background:linear-gradient(145deg,#d64261,#641e2d)!important}.avatar-c{background:linear-gradient(145deg,#10a879,#07553e)!important}.avatar-d{background:linear-gradient(145deg,#7a4a2e,#362015)!important}.avatar-e{background:linear-gradient(145deg,#236ee9,#14356f)!important}.avatar-f{background:linear-gradient(145deg,#864bd8,#351d6c)!important}.avatar-g{background:linear-gradient(145deg,#0c9a9b,#074e55)!important}.avatar-h{background:linear-gradient(145deg,#d18a20,#70430c)!important}
+.reviews-row .review-top b{font-size:13px}
+.reviews-row .stars{font-size:13px;letter-spacing:2px;margin:11px 0 9px;color:#ffc83d}
+.reviews-row .review p{font-size:12px;line-height:1.55;color:#aebdd0;min-height:57px}
+.app-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.app-tags span{font-size:9px;padding:4px 8px;border-radius:999px;background:#0b2037;border:1px solid rgba(57,132,255,.2);color:#76b5ff}
+@keyframes reviewRowLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes reviewRowRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.reviews-row .review:nth-child(8n+1){border-color:rgba(116,76,255,.22)}
+.reviews-row .review:nth-child(8n+2){border-color:rgba(44,135,255,.22)}
+.reviews-row .review:nth-child(8n+3){border-color:rgba(34,181,140,.22)}
+.reviews-row .review:nth-child(8n+4){border-color:rgba(255,166,45,.18)}
+.reviews-section .faq-block{max-width:900px;margin:42px auto 0}
+@media(max-width:700px), (max-device-width:700px){
+  .reviews-heading h2{font-size:25px}
+  .reviews-marquee{width:calc(100% + 32px);margin-left:-16px}
+  .reviews-row .review{width:285px;flex-basis:285px;min-height:200px}
+  .reviews-row{gap:10px;margin-bottom:10px}
+  .reviews-marquee:before,.reviews-marquee:after{width:38px}
+  .row-one{animation-duration:30s}.row-two{animation-duration:34s}
+}
+
+/* v10 — two-row review marquee */
+.reviews-section{display:block;padding-bottom:48px}
+.reviews-heading{text-align:center;margin-bottom:22px}
+.reviews-heading h2{font-size:32px;letter-spacing:-1px}
+.reviews-heading h2 span{color:#2587ff}
+.reviews-heading p{font-size:13px;color:#8495aa;margin-top:7px}
+.reviews-marquee{position:relative;overflow:hidden;width:calc(100% + 48px);margin-left:-24px;padding:4px 0 8px}
+.reviews-marquee:before,.reviews-marquee:after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:4;pointer-events:none}
+.reviews-marquee:before{left:0;background:linear-gradient(90deg,#05080d 10%,rgba(5,8,13,0))}
+.reviews-marquee:after{right:0;background:linear-gradient(270deg,#05080d 10%,rgba(5,8,13,0))}
+.reviews-row{display:flex;width:max-content;gap:14px;margin-bottom:14px;will-change:transform}
+.reviews-row:last-child{margin-bottom:0}
+.row-one{animation:reviewRowLeft 38s linear infinite}
+.row-two{animation:reviewRowRight 42s linear infinite}
+.reviews-marquee:hover .reviews-row{animation-play-state:paused}
+.reviews-row .review{width:290px;min-height:190px;flex:0 0 290px;padding:18px;border-radius:17px;background:linear-gradient(145deg,#0e1724,#09111c);border:1px solid rgba(86,139,201,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.02);transition:.2s}
+.reviews-row .review:hover{border-color:rgba(49,132,255,.45);transform:translateY(-2px)}
+.reviews-row .review-top{gap:11px}
+.reviews-row .avatar{width:40px;height:40px;font-size:15px;font-weight:700;background:linear-gradient(145deg,#172b48,#0a1524);border:1px solid rgba(60,140,255,.18);color:#d9e7ff;text-transform:uppercase}
+.reviews-row .review-top b{font-size:13px}
+.reviews-row .stars{font-size:13px;letter-spacing:2px;margin:11px 0 9px;color:#ffc83d}
+.reviews-row .review p{font-size:12px;line-height:1.55;color:#aebdd0;min-height:57px}
+.app-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.app-tags span{font-size:9px;padding:4px 8px;border-radius:999px;background:#0b2037;border:1px solid rgba(57,132,255,.2);color:#76b5ff}
+@keyframes reviewRowLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes reviewRowRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.reviews-section .faq-block{max-width:900px;margin:42px auto 0}
+@media(max-width:700px), (max-device-width:700px){.reviews-heading h2{font-size:25px}.reviews-marquee{width:calc(100% + 32px);margin-left:-16px}.reviews-row .review{width:285px;flex-basis:285px;min-height:200px}.reviews-row{gap:10px;margin-bottom:10px}.reviews-marquee:before,.reviews-marquee:after{width:38px}.row-one{animation-duration:30s}.row-two{animation-duration:34s}}
+
+/* Условия гарантии */
+.footer-warranty-btn{appearance:none;border:0;background:none;color:#8190a3;font:inherit;font-size:9px;cursor:pointer;padding:0;transition:.2s}
+.footer-warranty-btn:hover{color:#fff}
+.warranty-modal-content{width:min(760px,100%);max-height:min(82vh,760px);overflow:hidden}
+.warranty-text{max-height:calc(min(82vh,760px) - 90px);overflow:auto;padding-right:8px;color:#aebac9;font-size:11px;line-height:1.55}
+.warranty-text p{margin:0 0 13px}
+.warranty-text ul{margin:0 0 14px;padding-left:20px}
+.warranty-text li{margin:4px 0}
+.warranty-text strong{color:#f2f6fb}
+.warranty-text em{color:#8ebcff}
+@media(max-width:700px), (max-device-width:700px){.footer-nav{flex-wrap:wrap;justify-content:center;gap:15px}.footer-warranty-btn{font-size:10px}.warranty-modal-content{padding:22px 18px}.warranty-text{font-size:12px;line-height:1.5;max-height:70vh}}
+
+/* v12 — warranty button beside reviews */
+.reviews-heading-top{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.reviews-heading-top>div{min-width:0}
+.reviews-warranty-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;padding:11px 17px;border-radius:999px;border:1px solid rgba(62,139,255,.32);background:linear-gradient(145deg,#102541,#0b1726);color:#dbe9ff;font:inherit;font-size:11px;cursor:pointer;transition:.22s;box-shadow:0 8px 25px rgba(0,92,255,.08)}
+.reviews-warranty-btn span{color:#65aaff;font-size:14px;transition:.22s}
+.reviews-warranty-btn:hover{border-color:rgba(62,139,255,.7);transform:translateY(-1px);box-shadow:0 10px 30px rgba(0,92,255,.18)}
+.reviews-warranty-btn:hover span{transform:translateX(3px)}
+@media(max-width:700px), (max-device-width:700px){.reviews-heading-top{align-items:flex-start;flex-direction:column;gap:12px}.reviews-warranty-btn{font-size:10px;padding:9px 14px}}
+
+/* v13 — гарантия в верхнем меню */
+.warranty-header-btn{appearance:none;border:0;background:none;color:#aab7c8;font:inherit;font-size:12px;cursor:pointer;padding:0;transition:.2s;white-space:nowrap}
+.warranty-header-btn:hover{color:#fff}
+@media(max-width:900px){.header-content{gap:22px}.desktop-nav{gap:18px}.warranty-header-btn{font-size:11px}}
+@media(max-width:700px), (max-device-width:700px){.warranty-header-btn{font-size:10px}.desktop-nav{gap:13px}}
+
+/* v15 — centered reviews heading */
+.reviews-heading{display:block;text-align:center;margin-bottom:22px}
+.reviews-heading h2,.reviews-heading p{margin-left:auto;margin-right:auto}
+.reviews-heading h2{font-size:32px;letter-spacing:-1px}
+.reviews-heading p{font-size:13px;color:#8495aa;margin-top:7px;max-width:760px}
+
+/* v16 — reliable navigation + VPN view */
+.reviews-heading{text-align:center!important}
+.reviews-heading-top{justify-content:center!important}
+.reviews-heading-top>div{text-align:center!important;margin:0 auto}
+.reviews-heading h2,.reviews-heading p{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+.warranty-header-btn{appearance:none;border:0;background:transparent;color:#aab7c8;font:inherit;font-size:12px;cursor:pointer;padding:0;white-space:nowrap;transition:.2s}
+.warranty-header-btn:hover{color:#fff}
+.vpn{padding:60px 0 90px;min-height:520px}
+.vpn-card{width:min(420px,100%);margin:32px auto 20px;padding:28px;border-radius:22px;background:linear-gradient(145deg,#111b29,#09101a);border:1px solid rgba(50,130,255,.3);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.vpn-card h3{font-size:22px;margin:12px 0 6px}.vpn-card>p{color:#94a4b8;font-size:13px;line-height:1.8}.vpn-card .price{font-size:28px;margin-top:20px}.vpn-back{display:flex;margin:12px auto}
+@media(max-width:700px), (max-device-width:700px){.desktop-nav{overflow-x:auto;max-width:100%;padding-bottom:2px}.desktop-nav a,.warranty-header-btn{font-size:10px}.vpn{padding-top:40px}}
+
+
+/* v17 — desktop visual scale +25% */
+@media(min-width:701px){html{zoom:1.25}}
+@media(max-width:700px), (max-device-width:700px){html{zoom:1}}
+
+/* v25: fixed hover area prevents the card from jerking under the cursor */
+.certificate-hitbox{
+  position:absolute;
+  width:325px;
+  height:215px;
+  right:65px;
+  top:110px;
+  z-index:3;
+  perspective:1400px;
+  animation:certificateFloat 7s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes certificateFloat{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  25%{transform:translate3d(3px,-5px,0) rotate(0.8deg)}
+  50%{transform:translate3d(-2px,-8px,0) rotate(-0.9deg)}
+  75%{transform:translate3d(-4px,-3px,0) rotate(0.6deg)}
+}
+.certificate-hitbox:hover{animation-play-state:paused;}
+.certificate-plate{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border-radius:22px;
+  background:linear-gradient(145deg,#18263c,#080e16 68%);
+  border:1px solid rgba(157,195,240,.42);
+  box-shadow:0 28px 70px rgba(0,0,0,.65),0 0 42px rgba(24,111,255,.16);
+  transform:rotate(-7deg);
+  transform-style:preserve-3d;
+  cursor:pointer;
+  transition:transform .95s cubic-bezier(.16,.8,.2,1),box-shadow .95s ease;
+  will-change:transform;
+}
+.certificate-hitbox:hover .certificate-plate{
+  transform:rotate(-7deg) rotateY(180deg);
+  box-shadow:0 34px 90px rgba(0,0,0,.72),0 0 60px rgba(24,111,255,.28);
+}
+.certificate-face{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border-radius:22px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.certificate-front{transform:rotateY(0deg);}
+.certificate-back{
+  transform:rotateY(180deg);
+  background:radial-gradient(circle at 50% 25%,rgba(35,128,255,.22),transparent 45%),linear-gradient(145deg,#152b49,#07101d 72%);
+  border:1px solid rgba(70,150,255,.38);
+  gap:7px;
+  text-align:center;
+}
+.certificate-back img{width:64px;height:64px;object-fit:cover;border-radius:16px;box-shadow:0 12px 30px rgba(0,90,255,.3);margin-bottom:4px;}
+.certificate-back strong{font-size:19px;letter-spacing:.5px;}
+.certificate-back span{font-size:11px;color:#a5b7cd;}
+.certificate-back small{font-size:10px;color:#5fa7ff;}
+@media(max-width:700px), (max-device-width:700px){
+  .certificate-hitbox{width:280px;height:185px;right:30px;top:120px;}
+}
+
+/* v29 — reliable warranty modal */
+.info-modal.active{display:flex !important;}
+.info-modal[aria-hidden="false"]{display:flex !important;}
+body.modal-open{overflow:hidden;}
+
+/* v32: refined unlimited-apps infinity icon */
+
+
+/* v37 — увеличен мелкий текст для лучшей читаемости */
+.eyebrow{font-size:13px}
+.hero-feature{font-size:13px}
+.hero-feature b{font-size:20px}
+.section-heading p{font-size:15px}
+.product-desc{font-size:12px}
+.product-card ul{font-size:11px}
+.card-btn{font-size:12px}
+.popular{font-size:10px}
+.benefits .section-heading p{font-size:15px}
+.benefit h3{font-size:16px}
+.benefit p{font-size:12px}
+.step-item b{font-size:13px}
+.step-item small{font-size:11px}
+.help-card b{font-size:13px}
+.help-card p{font-size:11px}
+.help-card a{font-size:11px}
+.review-top b{font-size:11px}
+.review-top small{font-size:9px}
+.review p{font-size:11px}
+.outline-btn{font-size:11px}
+.faq-list summary{font-size:11px}
+.faq-list details p{font-size:10px}
+.footer-nav{font-size:10px}
+.footer-brand small{font-size:9px}
+.footer-bottom{font-size:9px}
+.modal-description{font-size:12px}
+.modal-info{font-size:10px}
+.modal-btn{font-size:11px}
+.info-modal-content div{font-size:12px}
+@media(max-width:700px), (max-device-width:700px){
+  .eyebrow{font-size:12px}
+  .hero-feature{font-size:12px}
+  .section-heading p,.benefits .section-heading p{font-size:13px}
+  .product-desc{font-size:11px}
+  .product-card ul{font-size:10px}
+  .benefit h3{font-size:15px}
+  .benefit p{font-size:11px}
+  .step-item b{font-size:12px}
+  .step-item small{font-size:10px}
+  .review p{font-size:10px}
+  .faq-list summary{font-size:10px}
+  .faq-list details p{font-size:9.5px}
+}
+
+/* v42 — redesigned purchase confirmation modal */
+.buy-confirm-content{width:min(520px,100%);padding:30px 30px 22px;text-align:center;background:radial-gradient(circle at 50% -10%,rgba(29,132,255,.18),transparent 38%),linear-gradient(145deg,#111b29 0%,#080e17 72%);border:1px solid rgba(91,153,229,.25);border-radius:28px;box-shadow:0 35px 110px rgba(0,0,0,.72),0 0 70px rgba(17,112,255,.12);overflow:hidden;transform:translateY(8px) scale(.97);opacity:0;transition:transform .3s cubic-bezier(.16,.8,.2,1),opacity .25s ease}
+.modal.active .buy-confirm-content{transform:translateY(0) scale(1);opacity:1}
+.buy-confirm-content:before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,#3f9bff,transparent);opacity:.8}
+.buy-confirm-content .close-btn{right:17px;top:14px;width:34px;height:34px;border:1px solid rgba(255,255,255,.08);border-radius:50%;background:rgba(255,255,255,.045);color:#8fa0b5;font-size:23px;line-height:30px;z-index:2;transition:.2s}
+.buy-confirm-content .close-btn:hover{background:rgba(255,255,255,.1);color:#fff;transform:rotate(90deg)}
+.buy-modal-orb{width:66px;height:66px;margin:2px auto 12px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#123c6c,#0a1a2d);border:1px solid rgba(75,157,255,.4);box-shadow:0 12px 35px rgba(17,119,255,.18),inset 0 1px rgba(255,255,255,.12);position:relative}
+.buy-modal-orb:after{content:"";position:absolute;inset:-7px;border-radius:24px;border:1px solid rgba(48,139,255,.1);pointer-events:none}
+.buy-modal-icon{display:grid;place-items:center;color:#63b0ff}
+.buy-modal-icon svg{width:31px;height:31px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.buy-modal-icon svg path:first-child{fill:currentColor;stroke:none}
+.buy-modal-kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:#5fa9ff;margin-bottom:7px}
+.buy-confirm-content .modal-title{font-size:28px;line-height:1.18;letter-spacing:-.8px;font-weight:850;color:#f4f8ff;padding:0 35px}
+.buy-confirm-content .modal-description{font-size:14px;line-height:1.65;color:#9cabc0;margin:13px auto 17px;max-width:430px}
+.buy-modal-note{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 14px;margin:0 0 10px;border-radius:15px;background:rgba(42,126,235,.08);border:1px solid rgba(69,148,255,.13);color:#aebbd0;font-size:12px;line-height:1.45}
+.buy-modal-note>span{flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(31,126,255,.18);color:#58a8ff;font-weight:800}
+.buy-confirm-content .modal-info{font-size:11px;line-height:1.5;color:#75869b;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.055);border-radius:14px;padding:11px 13px;margin:0 0 18px}
+.buy-confirm-content .modal-footer{gap:10px}
+.buy-confirm-content .modal-btn{font-size:13px;font-weight:750;padding:13px 15px;border-radius:14px;cursor:pointer;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.buy-confirm-content .cancel-btn{color:#c5cfdb;background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.1)}
+.buy-confirm-content .cancel-btn:hover{background:rgba(255,255,255,.09);transform:translateY(-1px)}
+.buy-confirm-content .confirm-btn{color:#fff;background:linear-gradient(135deg,#159bff,#086cf3);border-color:#0877ff;box-shadow:0 10px 28px rgba(8,119,255,.25)}
+.buy-confirm-content .confirm-btn:hover{transform:translateY(-2px);box-shadow:0 14px 35px rgba(8,119,255,.34)}
+.buy-confirm-content .confirm-btn span{margin-left:7px;font-size:15px}
+.buy-modal-secure{margin-top:13px;color:#52667d;font-size:9px;letter-spacing:.1px}.buy-modal-secure span{color:#39a2ff;margin-right:5px}
+@media(max-width:700px), (max-device-width:700px){.buy-confirm-content{padding:26px 17px 19px;border-radius:24px}.buy-modal-orb{width:58px;height:58px;border-radius:17px}.buy-modal-icon svg{width:27px;height:27px}.buy-confirm-content .modal-title{font-size:23px;padding:0 22px}.buy-confirm-content .modal-description{font-size:13px}.buy-modal-note{font-size:11px}.buy-confirm-content .modal-info{font-size:10px}.buy-confirm-content .modal-btn{font-size:12px;padding:12px 10px}.buy-modal-kicker{font-size:9px}}
+
+/* FAQ purchase CTA */
+.faq-list details .faq-buy-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:0 12px 13px;padding:8px 14px;border:1px solid rgba(65,145,255,.42);border-radius:10px;background:linear-gradient(180deg,rgba(24,105,190,.18),rgba(10,31,55,.5));color:#8fc4ff;font-size:10px;font-weight:700;letter-spacing:.1px;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 6px 18px rgba(0,72,160,.1);transition:all .22s ease;}
+.faq-list details .faq-buy-btn span{font-size:13px;line-height:1;transition:transform .22s ease;}
+.faq-list details .faq-buy-btn:hover{border-color:rgba(79,157,255,.78);background:linear-gradient(180deg,rgba(27,121,222,.28),rgba(12,43,76,.68));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 24px rgba(0,96,220,.18);transform:translateY(-1px);}
+.faq-list details .faq-buy-btn:hover span{transform:translateX(3px);}
+
+
+/* v53 — mobile-first polish: compact header, single-column sections, safe spacing */
+@media (max-width:700px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  body{font-size:14px}
+  .container{width:calc(100% - 28px);max-width:none;margin-left:auto;margin-right:auto}
+
+  /* Header */
+  .site-header{height:62px}
+  .header-content{width:calc(100% - 28px);gap:0}
+  .brand{gap:8px;min-width:0}
+  .logo-img{width:29px;height:29px;border-radius:8px}
+  .logo-text{font-size:16px}
+  .brand-sub{font-size:8px}
+  .desktop-nav,.site-header .telegram-top{display:none}
+
+  /* Hero */
+  .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:auto;padding:34px 0 10px}
+  .hero-copy{padding:0;text-align:center}
+  .eyebrow{font-size:11px;padding:7px 11px;margin-bottom:14px}
+  .hero h1{font-size:37px;line-height:1.04;letter-spacing:-1.8px}
+  .hero-lead{font-size:14px;line-height:1.55;max-width:330px;margin:15px auto 19px}
+  .hero-features{justify-content:center;gap:9px;margin-bottom:21px}
+  .hero-feature{gap:6px;font-size:10px;text-align:left}
+  .hero-feature b{width:34px;height:34px;flex-basis:34px;border-radius:10px;font-size:17px}
+  .hero-feature-icon svg{width:19px;height:19px}
+  .hero-actions{justify-content:center;flex-wrap:wrap;gap:9px}
+  .primary-btn,.secondary-btn{font-size:11px;padding:12px 17px}
+  .hero-art{height:315px;width:100%;margin-top:6px;overflow:hidden}
+  .ring-a{width:330px;height:165px}
+  .ring-b{width:320px;height:145px}
+  .device{width:215px;height:280px;border-radius:23px}
+  .device-back{right:50%;top:23px;transform:translateX(47%) rotate(-10deg);opacity:.82}
+  .certificate-hitbox{width:270px;height:178px;right:50%;top:93px;transform:translateX(50%);animation:certificateFloatMobile 7s ease-in-out infinite}
+  .certificate-hitbox:hover{animation-play-state:paused}
+  .certificate-plate{border-radius:19px}
+  .certificate-face{border-radius:19px}
+  .apple-mark{font-size:32px}
+  .cert-name{font-size:15px}
+  .cert-subtitle{font-size:8px}
+  .cert-seal{right:14px;bottom:12px;width:39px;height:39px}
+  .certificate-back img{width:52px;height:52px;border-radius:14px}
+  .certificate-back strong{font-size:17px}
+  .certificate-back span{font-size:10px}
+  .certificate-back small{font-size:9px}
+  .float-tag{padding:8px 10px;border-radius:11px;font-size:9px}
+  .float-tag span{font-size:8px}
+  .tag-iphone{top:28px;left:5px}
+  .tag-ipad{right:3px;bottom:42px}
+  .art-caption{display:none}
+  @keyframes certificateFloatMobile{
+    0%,100%{transform:translate3d(50%,0,0) rotate(0deg)}
+    25%{transform:translate3d(calc(50% + 2px),-3px,0) rotate(.6deg)}
+    50%{transform:translate3d(calc(50% - 2px),-5px,0) rotate(-.7deg)}
+    75%{transform:translate3d(calc(50% - 3px),-2px,0) rotate(.45deg)}
+  }
+
+  /* Certificates */
+  .pricing{padding:20px 0 28px}
+  .section-heading.center{padding:0 2px}
+  .section-heading h2,.benefits .section-heading h2{font-size:25px;letter-spacing:-.6px}
+  .section-heading p,.benefits .section-heading p{font-size:12px;line-height:1.55}
+  .cards-grid.certs{grid-template-columns:1fr;gap:11px;margin-top:19px}
+  .product-card{min-height:0;padding:17px 16px 15px;border-radius:17px}
+  .product-icon{width:42px;height:42px;border-radius:12px;font-size:21px;margin-bottom:10px}
+  .product-icon svg{width:21px;height:21px}
+  .product-card h3{font-size:17px}
+  .product-desc{font-size:11px;line-height:1.45;min-height:0;margin:4px 0 11px}
+  .product-card ul{font-size:11px;gap:6px;line-height:1.35}
+  .price{font-size:23px;padding:15px 0 10px}
+  .card-btn{font-size:12px;padding:11px}
+  .popular{font-size:9px;right:11px;top:11px}
+
+  /* Benefits */
+  .benefits{padding:22px 16px 20px;border-radius:18px}
+  .benefit-grid{grid-template-columns:1fr;gap:0;margin-top:17px}
+  .benefit{display:grid;grid-template-columns:48px 1fr;column-gap:12px;row-gap:0;align-items:center;padding:13px 0;min-height:0;border-right:0;border-bottom:1px solid rgba(122,163,213,.08)}
+  .benefit:last-child{border-bottom:0}
+  .benefit-icon{grid-row:span 2;width:48px;height:48px;margin:0;border-radius:12px;font-size:21px}
+  .benefit h3{font-size:15px;line-height:1.2}
+  .benefit p{font-size:11px;line-height:1.42;max-width:none;margin-top:4px}
+
+  /* How-to */
+  .how{display:flex;flex-direction:column;gap:18px;padding:27px 0 32px;align-items:stretch}
+  .how-main .section-heading{text-align:center}
+  .steps{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:18px}
+  .step-item{gap:12px;padding:10px 0}
+  .step-item>span{width:43px;height:43px;flex:0 0 43px;font-size:13px}
+  .step-item b{font-size:13px}
+  .step-item small{font-size:10px;display:block;margin-top:2px}
+  .steps i{display:block;text-align:center;transform:rotate(90deg);height:15px;line-height:15px}
+  .help-card{padding:17px;border-radius:17px}
+  .help-card b{font-size:13px}
+  .help-card p{font-size:11px;line-height:1.45}
+  .help-card a{font-size:11px;padding:10px}
+
+  /* Reviews + FAQ */
+  .social{display:block;padding-bottom:30px}
+  .reviews-section{padding-bottom:30px}
+  .reviews-heading{margin-bottom:17px}
+  .reviews-heading h2{font-size:25px;letter-spacing:-.6px}
+  .reviews-heading p{font-size:12px;line-height:1.5;max-width:330px}
+  .reviews-marquee{width:calc(100% + 28px);margin-left:-14px;padding:2px 0 7px}
+  .reviews-row .review{width:270px;flex-basis:270px;min-height:185px;padding:16px;border-radius:16px}
+  .reviews-row{gap:9px;margin-bottom:9px}
+  .reviews-row .avatar{width:37px;height:37px;font-size:14px}
+  .reviews-row .review-top b{font-size:12px}
+  .reviews-row .stars{font-size:12px;margin:9px 0 8px}
+  .reviews-row .review p{font-size:11px;line-height:1.5;min-height:0}
+  .outline-btn{font-size:11px;padding:10px 15px;margin-top:10px}
+  .faq-block{margin-top:34px!important}
+  .faq-list{gap:7px;margin-top:14px}
+  .faq-list details{border-radius:12px}
+  .faq-list summary{padding:12px 13px;font-size:12px;line-height:1.35;gap:10px}
+  .faq-list details p{padding:0 13px 11px;font-size:11px;line-height:1.5}
+  .faq-list details .faq-buy-btn{margin:0 13px 13px;padding:9px 13px;font-size:11px;border-radius:10px}
+
+  /* Footer */
+  .footer-inner{width:calc(100% - 28px);padding:20px 0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center}
+  .footer-brand{justify-content:center}
+  .footer-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:13px 18px;margin:0;font-size:10px}
+  .footer-warranty-btn{font-size:10px}
+  .footer-inner>.telegram-top{display:inline-flex;margin:0;font-size:11px;padding:10px 16px}
+  .footer-bottom{width:calc(100% - 28px);padding:12px 0 16px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:9px;line-height:1.4}
+
+  /* Modals */
+  .modal,.info-modal{padding:14px}
+  .modal-content,.info-modal-content{max-width:100%;border-radius:20px}
+  .warranty-modal-content{padding:20px 16px}
+  .warranty-text{font-size:11px;line-height:1.55}
+}
+
+/* v54 — hard mobile fallback for iOS/embedded browsers that expose a desktop layout viewport */
+.mobile-device body{width:100%;max-width:100%;overflow-x:hidden}
+@media(min-width:701px) and (max-device-width:700px){
+  html{zoom:1 !important}
+  .desktop-nav,.site-header .telegram-top{display:none !important}
+  .container{width:calc(100% - 28px);max-width:none;margin-left:auto;margin-right:auto}
+  .header-content{width:calc(100% - 28px);gap:0}
+  .site-header{height:62px}
+  .hero{display:flex;flex-direction:column;align-items:stretch;min-height:auto;padding:34px 0 10px}
+  .hero-copy{padding:0;text-align:center}
+  .hero-art{height:315px;width:100%;margin-top:6px;overflow:hidden}
+  .cards-grid.certs{grid-template-columns:1fr !important;gap:11px}
+  .benefit-grid{grid-template-columns:1fr !important}
+  .how{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+  .social{display:block}
+  .reviews-marquee{width:calc(100% + 28px);margin-left:-14px;overflow:hidden}
+  .reviews-row .review{width:270px;flex-basis:270px}
+  .footer-inner{width:calc(100% - 28px);flex-direction:column;align-items:center;text-align:center}
+}
+
+/* v55 — mobile navigation: two compact rows, no clipping */
+@media (max-width:700px), (max-device-width:700px){
+  .site-header{
+    height:104px !important;
+    overflow:hidden;
+  }
+  .header-content{
+    width:100% !important;
+    max-width:none !important;
+    height:104px !important;
+    margin:0 !important;
+    display:grid !important;
+    grid-template-columns:1fr auto !important;
+    grid-template-rows:60px 44px !important;
+    gap:0 !important;
+    padding:0 14px !important;
+  }
+  .brand{grid-column:1;grid-row:1;min-width:0;}
+  .logo-img{width:30px;height:30px}
+  .logo-text{font-size:16px}
+  .brand-sub{font-size:8px}
+
+  /* compact Telegram button in the top row */
+  .site-header .telegram-top{
+    display:inline-flex !important;
+    grid-column:2;
+    grid-row:1;
+    align-self:center;
+    justify-self:end;
+    margin:0 !important;
+    padding:9px 13px !important;
+    border-radius:999px;
+    font-size:10px !important;
+    white-space:nowrap;
+  }
+
+  /* navigation gets its own horizontal row */
+  .desktop-nav{
+    display:flex !important;
+    grid-column:1 / -1;
+    grid-row:2;
+    width:calc(100% + 28px);
+    margin-left:-14px;
+    height:44px;
+    align-items:center;
+    justify-content:flex-start;
+    gap:0 !important;
+    padding:0 14px 1px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    white-space:nowrap;
+    border-top:1px solid rgba(255,255,255,.045);
+  }
+  .desktop-nav::-webkit-scrollbar{display:none}
+  .desktop-nav a,.warranty-header-btn{
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    height:32px;
+    padding:0 11px;
+    font-size:11px !important;
+    color:#aebbd0;
+  }
+  .desktop-nav a:first-child{padding-left:2px}
+  .desktop-nav a:hover,.warranty-header-btn:hover{color:#fff}
+}
+
+/* v56 — compact mobile hamburger navigation */
+.mobile-menu-toggle{display:none}
+.mobile-menu{display:none}
+@media (max-width:700px), (max-device-width:700px){
+  .site-header{height:64px !important; overflow:visible !important; position:relative; z-index:1000}
+  .header-content{height:64px !important; display:flex !important; align-items:center !important; justify-content:space-between !important; padding:0 14px !important}
+  .brand{display:flex; align-items:center; min-width:0; grid-column:auto; grid-row:auto}
+  .logo-img{width:31px;height:31px}
+  .logo-text{font-size:16px}
+  .brand-sub{font-size:8px}
+  .site-header .telegram-top{display:none !important}
+  .desktop-nav{display:none !important}
+  .mobile-menu-toggle{display:flex !important; width:44px; height:44px; flex:0 0 44px; border:1px solid rgba(255,255,255,.11); border-radius:13px; background:rgba(10,18,31,.78); box-shadow:0 8px 24px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.04); align-items:center; justify-content:center; flex-direction:column; gap:5px; cursor:pointer; padding:0; -webkit-tap-highlight-color:transparent}
+  .mobile-menu-toggle span{display:block;width:18px;height:1.7px;border-radius:2px;background:#dbe8fb;transition:transform .25s ease,opacity .2s ease,width .25s ease}
+  .mobile-menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6.7px) rotate(45deg)}
+  .mobile-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;width:0}
+  .mobile-menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.7px) rotate(-45deg)}
+  .mobile-menu{position:absolute;left:0;right:0;top:64px;display:block;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility .22s ease; padding:0 14px 14px}
+  .mobile-menu.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+  .mobile-menu-panel{background:rgba(7,14,25,.97);border:1px solid rgba(104,159,255,.16);border-radius:18px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.48),0 0 35px rgba(38,125,255,.09);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .mobile-menu-panel a,.mobile-menu-warranty{width:100%;min-height:49px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;border:0;border-bottom:1px solid rgba(255,255,255,.055);background:transparent;color:#dbe6f7;text-decoration:none;font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
+  .mobile-menu-panel a:last-child,.mobile-menu-warranty{border-bottom:0}
+  .mobile-menu-panel a span,.mobile-menu-warranty span{color:#6ea7ff;font-size:17px;transition:transform .2s ease}
+  .mobile-menu-panel a:active,.mobile-menu-warranty:active{background:rgba(71,139,255,.08);border-radius:10px}
+  body.mobile-menu-open{overflow:hidden}
+}
+
+
+/* v57 — follow the phone / browser system appearance automatically */
+@media (prefers-color-scheme: light){
+  html{color-scheme:light}
+  body{color:#142033;background:#f4f7fb}
+  .site-header{background:rgba(248,250,253,.82);border-bottom-color:rgba(25,45,75,.10);box-shadow:0 4px 24px rgba(35,55,85,.05)}
+  .logo-text{color:#152238}.brand-sub{color:#708096}
+  .desktop-nav{color:#52637a}.desktop-nav a:hover,.warranty-header-btn:hover{color:#142033}
+  .telegram-top,.primary-btn{box-shadow:0 8px 28px rgba(13,105,255,.20)}
+  .eyebrow{background:#eaf2ff;border-color:rgba(37,121,240,.18);color:#45617f}
+  .hero h1{color:#142033}.hero h1 span{color:#086cf2}.hero-lead{color:#62728a}
+  .hero-feature{color:#52637a}.hero-feature b{background:linear-gradient(145deg,#e9f2ff,#f8fbff);border-color:rgba(52,130,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(15,103,255,.08)}
+  .secondary-btn{background:#fff;border-color:rgba(42,67,100,.14);color:#2c3c52;box-shadow:0 8px 24px rgba(35,55,85,.05)}
+  .bg-glow-1{opacity:.10}.bg-glow-2{opacity:.07}
+  .section-heading h2,.section-heading p,.reviews-heading h2{color:#152238}
+  .section-heading p,.reviews-heading p{color:#68788e}
+  .certificate-card,.benefit,.step,.review,.faq-item,.telegram-card,.footer-card{background:rgba(255,255,255,.82);border-color:rgba(42,67,100,.12);box-shadow:0 14px 40px rgba(35,55,85,.06)}
+  .certificate-card:hover,.benefit:hover,.faq-item:hover{border-color:rgba(37,121,240,.24);box-shadow:0 18px 45px rgba(35,90,170,.10)}
+  .certificate-card h3,.benefit h3,.step h3,.review-name,.faq-question,.telegram-card h3{color:#17253a}
+  .certificate-card p,.benefit p,.step p,.review-text,.faq-answer,.telegram-card p{color:#65758b}
+  .price,.price-value{color:#142033}
+  .muted,.card-note,.section-kicker{color:#718197}
+  .review-meta{color:#8290a3}
+  .reviews-marquee:before,.reviews-marquee:after{background:linear-gradient(90deg,#f4f7fb,transparent)}
+  .footer{background:#edf2f8;border-top-color:rgba(42,67,100,.10)}
+  .footer-nav,.footer-copy{color:#6a7a90}
+  .mobile-menu-toggle{background:rgba(255,255,255,.9);border-color:rgba(42,67,100,.15);box-shadow:0 8px 24px rgba(35,55,85,.10),inset 0 1px 0 rgba(255,255,255,.9)}
+  .mobile-menu-toggle span{background:#263950}
+  .mobile-menu-panel{background:rgba(250,252,255,.98);border-color:rgba(37,121,240,.16);box-shadow:0 18px 50px rgba(35,55,85,.16)}
+  .mobile-menu-panel a,.mobile-menu-warranty{color:#23344b;border-bottom-color:rgba(42,67,100,.08)}
+  .mobile-menu-panel a span,.mobile-menu-warranty span{color:#1674ef}
+  .modal,.info-modal{background:rgba(220,228,239,.72)}
+  .modal-content,.info-modal-content{background:#fff;border-color:rgba(42,67,100,.14);box-shadow:0 30px 90px rgba(35,55,85,.20)}
+  .modal-title,.info-modal-content h3{color:#17253a}.modal-description,.info-modal-content div{color:#66768b}
+  .modal-info{color:#748399}.close-btn,.info-modal-close-btn{color:#7a899d}
+  .modal-btn{background:#eef4fb;border-color:rgba(42,67,100,.12);color:#30435a}.confirm-btn{color:#fff;background:#1678ff;border-color:#1678ff}
+  .buy-modal-note{background:#f0f6ff;border-color:rgba(37,121,240,.13);color:#50637c}
+  .buy-modal-secure{color:#708198}
+  .certificate-plate{box-shadow:0 28px 70px rgba(30,55,90,.25),0 0 42px rgba(24,111,255,.10)}
+}
+
+/* v58 — complete light-theme override (must be last so it wins over all base styles) */
+@media (prefers-color-scheme: light){
+  :root{color-scheme:light}
+  html,body{background:#f4f7fb;color:#17253a}
+  body{background:linear-gradient(180deg,#f7faff 0%,#f3f6fb 55%,#eef3f9 100%)}
+
+  .site-header{background:rgba(248,251,255,.88);border-bottom:1px solid rgba(42,67,100,.10);box-shadow:0 5px 24px rgba(40,65,95,.06)}
+  .logo-text{color:#17253a}.brand-sub{color:#718198}
+  .desktop-nav,.warranty-header-btn{color:#53657d}.desktop-nav a:hover,.warranty-header-btn:hover{color:#17253a}
+  .telegram-top{box-shadow:0 8px 28px rgba(13,105,255,.20)}
+
+  .bg-glow-1{opacity:.08}.bg-glow-2{opacity:.055}
+  .eyebrow{background:#edf4ff;border-color:rgba(37,121,240,.18);color:#48627f}
+  .hero h1{color:#17253a}.hero h1 span{color:#086cf2}.hero-lead{color:#65758a}.hero-feature{color:#53657d}
+  .hero-feature b{background:linear-gradient(145deg,#e9f2ff,#fff);border-color:rgba(52,130,255,.20);color:#1677f5;box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(15,103,255,.08)}
+  .secondary-btn{background:#fff;border-color:rgba(42,67,100,.14);color:#2d4058;box-shadow:0 8px 24px rgba(35,55,85,.06)}
+
+  .section-heading h2,.reviews-heading h2{color:#17253a}.section-heading p,.reviews-heading p{color:#68798f}
+  .product-card{background:linear-gradient(145deg,#fff,#f5f8fc);border-color:rgba(42,67,100,.12);box-shadow:0 14px 40px rgba(35,55,85,.07);color:#17253a}
+  .product-card:hover{border-color:rgba(37,121,240,.28);box-shadow:0 18px 45px rgba(35,90,170,.10)}
+  .product-card.featured{border-color:#1977ff;box-shadow:0 0 30px rgba(18,104,255,.12)}
+  .product-card h3{color:#17253a}.product-desc{color:#65758b}.product-card ul{color:#65758b}
+  .product-icon{background:#edf5ff;border-color:rgba(56,132,255,.20);color:#1678f5}.product-icon.purple{background:#f2eaff;color:#7b43d6;border-color:rgba(123,67,214,.20)}
+  .icon-super{background:linear-gradient(145deg,#f0e7ff,#f8f3ff);color:#7e48d9;border-color:rgba(145,94,230,.20)}
+  .price,.price-value{color:#17253a}.card-note,.muted,.section-kicker{color:#718198}
+  .card-btn{background:#edf4fc;border-color:rgba(42,67,100,.12);color:#29415f}.card-btn:hover{background:#1375f7;color:#fff}
+  .popular{color:#fff}
+
+  .benefits{background:linear-gradient(145deg,#fff,#f5f8fc);border-color:rgba(42,67,100,.12);box-shadow:0 20px 60px rgba(35,55,85,.08)}
+  .benefits .section-heading p{color:#68798f}.benefit{border-right-color:rgba(42,67,100,.08)}
+  .benefit h3{color:#17253a}.benefit p{color:#65758b}
+  .benefit-icon{background:linear-gradient(145deg,#edf5ff,#f8fbff);border-color:rgba(57,137,255,.22);color:#1678f5;box-shadow:0 8px 25px rgba(19,104,255,.07)}
+  .benefit-icon.bank-icon{background:linear-gradient(145deg,#087b55,#14b86e);color:#fff}.benefit-icon.purple{background:linear-gradient(145deg,#4d16a8,#9b38ff);color:#fff}
+
+  .step-item>span{background:#eef6ff;color:#1678f5;border-color:#1878ff}.step-item b{color:#17253a}.step-item small{color:#718198}.steps i{color:#6d96c5}
+  .help-card{background:linear-gradient(145deg,#edf6ff,#eaf1fb);border-color:rgba(50,132,255,.22)}.help-card b{color:#17253a}.help-card p{color:#65758b}
+
+  .review,.reviews-row .review{background:#fff;border-color:rgba(42,67,100,.11);box-shadow:0 12px 34px rgba(35,55,85,.06)}
+  .review-top b,.review-name{color:#17253a}.review-top small,.review-meta{color:#8290a3}.review p,.review-text{color:#65758b}
+  .reviews-marquee:before{background:linear-gradient(90deg,#f4f7fb 10%,rgba(244,247,251,0))}.reviews-marquee:after{background:linear-gradient(270deg,#f4f7fb 10%,rgba(244,247,251,0))}
+  .outline-btn{background:#fff;border-color:rgba(61,136,235,.28);color:#216fcf}
+  .reviews-warranty-btn{background:linear-gradient(145deg,#edf5ff,#e8f1fc);color:#29415f;border-color:rgba(62,139,255,.25)}
+
+  .faq-list details,.faq-item{background:#fff;border-color:rgba(42,67,100,.11);box-shadow:0 8px 24px rgba(35,55,85,.04)}
+  .faq-list summary,.faq-question{color:#23344b}.faq-list details p,.faq-answer{color:#65758b}
+  .faq-list details .faq-buy-btn{background:linear-gradient(180deg,#edf5ff,#e5f0fd);color:#166ed5;border-color:rgba(65,145,255,.35);box-shadow:inset 0 1px #fff,0 6px 18px rgba(0,72,160,.07)}
+
+  .vpn-card{background:#fff!important;border-color:rgba(42,67,100,.12)!important;box-shadow:0 18px 50px rgba(35,55,85,.08)!important}.vpn-card h3{color:#17253a}.vpn-card>p{color:#65758b}
+  .site-footer{background:#edf2f8;border-top-color:rgba(42,67,100,.10)}.footer-nav,.footer-bottom{color:#6a7a90}.footer-warranty-btn{color:#6a7a90}.footer-warranty-btn:hover{color:#17253a}
+  .help-menu{background:#fff;border-color:rgba(42,67,100,.12);box-shadow:0 15px 40px rgba(35,55,85,.15)}
+
+  /* All modals, including the warranty window */
+  .modal,.info-modal{background:rgba(220,228,239,.74)}
+  .modal-content,.info-modal-content,.warranty-modal-content{background:#fff!important;color:#53657a;border-color:rgba(42,67,100,.14);box-shadow:0 30px 90px rgba(35,55,85,.20)}
+  .modal-title,.info-modal-content h3{color:#17253a!important}
+  .modal-description,.info-modal-content div{color:#66768b!important}
+  .modal-info{color:#748399!important;background:#f5f8fc!important;border-color:rgba(42,67,100,.08)!important}
+  .close-btn,.info-modal-close-btn{color:#7a899d!important;background:rgba(42,67,100,.05)}
+  .modal-btn{background:#eef4fb!important;border-color:rgba(42,67,100,.12)!important;color:#30435a!important}.confirm-btn{color:#fff!important;background:#1678ff!important;border-color:#1678ff!important}
+  .buy-modal-note{background:#f0f6ff!important;border-color:rgba(37,121,240,.13)!important;color:#50637c!important}
+  .buy-modal-secure{color:#708198!important}
+  .buy-confirm-content .modal-title{color:#17253a!important}.buy-confirm-content .modal-description{color:#66768b!important}.buy-confirm-content .modal-info{color:#6d7d92!important;background:#f5f8fc!important;border-color:rgba(42,67,100,.08)!important}.buy-confirm-content .cancel-btn{color:#3e536b!important;background:#eef4fb!important;border-color:rgba(42,67,100,.12)!important}
+
+  /* Warranty text — explicitly reset every inherited dark-theme color */
+  .warranty-text{color:#5d6d81!important;background:transparent!important}
+  .warranty-text p,.warranty-text li{color:#5d6d81!important}
+  .warranty-text strong{color:#17253a!important}
+  .warranty-text em{color:#397dcc!important}
+  .warranty-text a{color:#176fd1!important}
+
+  .mobile-menu-toggle{background:rgba(255,255,255,.94);border-color:rgba(42,67,100,.15);box-shadow:0 8px 24px rgba(35,55,85,.10),inset 0 1px #fff}.mobile-menu-toggle span{background:#263950}
+  .mobile-menu-panel{background:rgba(250,252,255,.98);border-color:rgba(37,121,240,.16);box-shadow:0 18px 50px rgba(35,55,85,.16)}
+  .mobile-menu-panel a,.mobile-menu-warranty{color:#23344b;border-bottom-color:rgba(42,67,100,.08)}
+  .mobile-menu-panel a span,.mobile-menu-warranty span{color:#1674ef}
+}
+
+/* v59 — center footer brand on mobile */
+@media (max-width:700px), (max-device-width:700px){
+  .site-footer .footer-brand{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:7px;
+  }
+  .site-footer .footer-brand > div{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .site-footer .footer-brand b{
+    display:block;
+    width:100%;
+    text-align:center;
+    font-size:15px;
+    line-height:1.2;
+  }
+  .site-footer .footer-brand small{
+    display:block;
+    width:100%;
+    text-align:center;
+    margin-top:2px;
+  }
+}
+
+
+/* v60 — compact Telegram CTA in the mobile header */
+.mobile-telegram{display:none}
+@media (max-width:700px), (max-device-width:700px){
+  .header-content{gap:8px !important}
+  .brand{flex:1 1 auto;min-width:0}
+  .mobile-telegram{
+    display:inline-flex !important;align-items:center;justify-content:center;gap:6px;
+    flex:0 0 auto;height:38px;padding:0 12px;border-radius:12px;
+    color:#fff;background:linear-gradient(135deg,#268aff,#0967f5);
+    border:1px solid rgba(130,190,255,.24);
+    box-shadow:0 7px 22px rgba(13,105,255,.22),inset 0 1px 0 rgba(255,255,255,.14);
+    font-size:11px;font-weight:750;letter-spacing:.05px;
+    white-space:nowrap;-webkit-tap-highlight-color:transparent;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .mobile-telegram span{font-size:12px;line-height:1}
+  .mobile-telegram:active{transform:scale(.97);box-shadow:0 5px 16px rgba(13,105,255,.18)}
+  .mobile-menu-toggle{flex:0 0 44px}
+}
+@media (prefers-color-scheme: light) and (max-width:700px), (prefers-color-scheme: light) and (max-device-width:700px){
+  .mobile-telegram{box-shadow:0 7px 20px rgba(13,105,255,.18),inset 0 1px 0 rgba(255,255,255,.22)}
+}
+
+/* v61 — FINAL LIGHT MODE FIX + MOBILE HEADER/FOOTER POLISH */
+@media (prefers-color-scheme: light){
+  html{background:#f4f7fb!important;color-scheme:light!important}
+  body{background:linear-gradient(180deg,#f8fbff 0%,#f3f7fc 55%,#edf2f8 100%)!important;color:#17253a!important}
+
+  /* Header */
+  .site-header{background:rgba(248,251,255,.94)!important;border-bottom:1px solid rgba(42,67,100,.10)!important;box-shadow:0 5px 24px rgba(40,65,95,.07)!important}
+  .logo-text{color:#17253a!important}.brand-sub{color:#718198!important}
+  .mobile-menu-toggle{background:#fff!important;border-color:rgba(42,67,100,.15)!important}
+  .mobile-menu-toggle span{background:#263950!important}
+
+  /* Hero / headings */
+  .hero h1,.section-heading h2,.reviews-heading h2,.product-card h3,.benefit h3,.step-item b,.help-card b{color:#17253a!important}
+  .hero-lead,.section-heading p,.reviews-heading p,.product-desc,.product-card ul,.benefit p,.step-item small,.help-card p{color:#617189!important}
+  .eyebrow{background:#edf4ff!important;color:#48627f!important;border-color:rgba(37,121,240,.18)!important}
+  .hero h1 span{color:#086cf2!important}
+  .secondary-btn{background:#fff!important;color:#2d4058!important;border-color:rgba(42,67,100,.14)!important}
+
+  /* CERTIFICATE CARDS — force readable light surfaces */
+  .cards-grid.certs .product-card,
+  article.product-card,
+  .product-card{background:linear-gradient(145deg,#ffffff,#f3f7fc)!important;color:#17253a!important;border-color:rgba(42,67,100,.13)!important;box-shadow:0 14px 40px rgba(35,55,85,.08)!important}
+  .cards-grid.certs .product-card h3,
+  .product-card h3{color:#17253a!important;text-shadow:none!important}
+  .cards-grid.certs .product-card p,
+  .product-card .product-desc{color:#617189!important;text-shadow:none!important}
+  .cards-grid.certs .product-card ul,
+  .product-card ul{color:#617189!important}
+  .cards-grid.certs .product-card li{color:#617189!important}
+  .cards-grid.certs .product-card li:before{color:#247cf2!important}
+  .cards-grid.certs .price{color:#17253a!important}
+  .cards-grid.certs .card-btn{background:#eaf3ff!important;color:#176fd2!important;border-color:rgba(37,121,240,.20)!important}
+  .cards-grid.certs .card-btn:hover{background:#1375f7!important;color:#fff!important}
+  .product-icon{background:#edf5ff!important;color:#1678f5!important;border-color:rgba(56,132,255,.20)!important}
+  .product-icon.purple,.icon-super{background:#f1eaff!important;color:#7842d3!important;border-color:rgba(123,67,214,.20)!important}
+  .popular{background:#197dff!important;color:#fff!important}
+  .product-card.featured{border-color:#1977ff!important}
+
+  /* Benefits / how-to */
+  .benefits{background:linear-gradient(145deg,#fff,#f4f8fc)!important;color:#17253a!important;border-color:rgba(42,67,100,.12)!important}
+  .benefit{border-color:rgba(42,67,100,.08)!important}
+  .step-item>span{background:#eef6ff!important;color:#1678f5!important;border-color:#1878ff!important}
+  .help-card{background:linear-gradient(145deg,#edf6ff,#eaf1fb)!important;border-color:rgba(50,132,255,.22)!important}
+
+  /* Reviews / FAQ */
+  .review,.reviews-row .review{background:#fff!important;color:#17253a!important;border-color:rgba(42,67,100,.11)!important;box-shadow:0 12px 34px rgba(35,55,85,.06)!important}
+  .review-top b,.review-name{color:#17253a!important}.review-top small,.review-meta{color:#8290a3!important}.review p,.review-text{color:#617189!important}
+  .faq-list details,.faq-item{background:#fff!important;color:#23344b!important;border-color:rgba(42,67,100,.11)!important}
+  .faq-list summary,.faq-question{color:#23344b!important}
+  .faq-list details p,.faq-answer{color:#617189!important}
+
+  /* Footer */
+  .site-footer{background:#edf2f8!important;border-top-color:rgba(42,67,100,.10)!important}
+  .footer-brand b{color:#17253a!important}.footer-brand small{color:#718198!important}
+  .footer-nav,.footer-warranty-btn{color:#617189!important}.footer-nav a:hover,.footer-warranty-btn:hover{color:#17253a!important}
+  .footer-bottom{color:#6a7a90!important;border-top-color:rgba(42,67,100,.08)!important}
+
+  /* Warranty / all modals */
+  .modal,.info-modal{background:rgba(218,227,239,.76)!important}
+  .modal-content,.info-modal-content,.warranty-modal-content{background:#fff!important;color:#52647b!important}
+  .warranty-text,.warranty-text p,.warranty-text li{color:#5d6d81!important}
+  .warranty-text strong{color:#17253a!important}.warranty-text em{color:#397dcc!important}.warranty-text a{color:#176fd1!important}
+}
+
+/* v61 mobile — never hide the Telegram CTA and center the footer brand */
+@media (max-width:700px), (max-device-width:700px){
+  .site-header{height:64px!important;overflow:visible!important}
+  .header-content{height:64px!important;width:100%!important;padding:0 14px!important;display:flex!important;align-items:center!important;gap:8px!important}
+  .brand{flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important}
+
+  .site-header .mobile-telegram{
+    display:inline-flex!important;visibility:visible!important;opacity:1!important;
+    align-items:center!important;justify-content:center!important;flex:0 0 auto!important;
+    height:38px!important;min-width:91px!important;padding:0 13px!important;
+    border-radius:999px!important;color:#fff!important;
+    background:linear-gradient(135deg,#268aff,#0967f5)!important;
+    border:1px solid rgba(130,190,255,.28)!important;
+    box-shadow:0 7px 22px rgba(13,105,255,.24),inset 0 1px 0 rgba(255,255,255,.16)!important;
+    font-size:11px!important;font-weight:750!important;white-space:nowrap!important;
+  }
+  .site-header .mobile-telegram span{font-size:11px!important;color:#fff!important}
+  .site-header .mobile-menu-toggle{display:flex!important;flex:0 0 44px!important}
+
+  /* Footer: logo, iPAWORLD and subtitle truly centered */
+  .site-footer .footer-inner{width:100%!important;padding:24px 14px 20px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:17px!important}
+  .site-footer .footer-brand{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:8px!important;margin:0 auto!important}
+  .site-footer .footer-brand img{display:block!important;width:38px!important;height:38px!important;margin:0 auto!important}
+  .site-footer .footer-brand>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;width:100%!important;margin:0 auto!important}
+  .site-footer .footer-brand b{display:block!important;width:100%!important;text-align:center!important;font-size:17px!important;line-height:1.2!important;margin:0!important}
+  .site-footer .footer-brand small{display:block!important;width:100%!important;text-align:center!important;font-size:9px!important;line-height:1.4!important;margin:3px 0 0!important}
+  .site-footer .footer-nav{width:100%!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;text-align:center!important;gap:12px 18px!important;margin:0!important}
+  .site-footer .footer-warranty-btn{font-size:10px!important}
+  .site-footer .footer-inner>.telegram-top{display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:11px 19px!important;border-radius:999px!important;color:#fff!important;background:linear-gradient(135deg,#268aff,#0967f5)!important;font-size:11px!important;font-weight:750!important;box-shadow:0 8px 26px rgba(13,105,255,.24)!important}
+  .site-footer .footer-bottom{width:calc(100% - 28px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:5px!important}
+}
+
+/* v65 — stable certificate flip + seamless review roulette */
+.certificate-hitbox .certificate-plate{transform:rotate(-7deg);}
+.certificate-hitbox.is-flipped .certificate-plate{transform:rotate(-7deg) rotateY(180deg);box-shadow:0 34px 90px rgba(0,0,0,.72),0 0 60px rgba(24,111,255,.28);}
+.certificate-hitbox:hover .certificate-plate{transform:rotate(-7deg);box-shadow:0 28px 70px rgba(0,0,0,.65),0 0 42px rgba(24,111,255,.16);}
+.certificate-hitbox:hover.is-flipped .certificate-plate{transform:rotate(-7deg) rotateY(180deg);}
+.certificate-hitbox{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.reviews-row{animation-fill-mode:both;}
+/* Never trigger the flip from hover alone; click/tap controls it. */
+.certificate-hitbox:hover .certificate-plate,
+.certificate-hitbox:hover.is-flipped .certificate-plate{transition:transform .95s cubic-bezier(.16,.8,.2,1),box-shadow .95s ease;}
+
+/* v66 — hero buttons aligned and identical typography */
+.hero-actions .primary-btn,
+.hero-actions .secondary-btn{
+  height:48px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1.2;
+  font-size:12px;
+  font-weight:750;
+  white-space:nowrap;
+}
+.hero-actions .primary-btn{padding:0 25px}
+.hero-actions .secondary-btn{padding:0 22px}
+@media (max-width:700px), (max-device-width:700px){
+  .hero-actions .primary-btn,
+  .hero-actions .secondary-btn{
+    height:44px;
+    font-size:11px;
+  }
+  .hero-actions .primary-btn{padding:0 17px}
+  .hero-actions .secondary-btn{padding:0 17px}
+}
+
+
+/* v67 — polished automatic light theme */
+@media (prefers-color-scheme: light){
+  :root{color-scheme:light}
+  html,body{background:#f5f8fc!important;color:#17263b!important}
+  body{
+    background:
+      radial-gradient(650px 380px at 78% 8%,rgba(42,133,255,.10),transparent 68%),
+      radial-gradient(520px 360px at 5% 42%,rgba(91,154,255,.07),transparent 70%),
+      linear-gradient(180deg,#f9fbff 0%,#f4f7fb 48%,#eef3f8 100%)!important;
+  }
+  .bg-glow-1{background:#4d9cff!important;opacity:.08!important}
+  .bg-glow-2{background:#6aaeff!important;opacity:.05!important}
+
+  /* Header */
+  .site-header{background:rgba(249,251,255,.86)!important;border-bottom:1px solid rgba(28,53,84,.09)!important;box-shadow:0 8px 30px rgba(38,66,99,.07)!important}
+  .logo-text{color:#14243a!important}.brand-sub{color:#718198!important}
+  .desktop-nav{color:#52647b!important}.desktop-nav a:hover,.warranty-header-btn:hover{color:#116eea!important}
+  .warranty-header-btn{color:#52647b!important}
+  .mobile-menu-toggle{background:#ffffff!important;border-color:rgba(34,62,94,.14)!important;box-shadow:0 8px 24px rgba(31,61,96,.10)!important}
+  .mobile-menu-toggle span{background:#263950!important}
+  .mobile-menu-panel{background:rgba(255,255,255,.97)!important;border-color:rgba(38,111,224,.14)!important;box-shadow:0 20px 55px rgba(29,58,91,.16)!important}
+  .mobile-menu-panel a,.mobile-menu-warranty{color:#24364d!important;border-bottom-color:rgba(28,53,84,.07)!important}
+  .mobile-menu-panel a span,.mobile-menu-warranty span{color:#1978f5!important}
+
+  /* Hero */
+  .hero h1{color:#13243a!important;text-shadow:none!important}
+  .hero h1 span{color:#0874f7!important}
+  .hero-lead{color:#63748a!important}
+  .eyebrow{background:rgba(232,242,255,.9)!important;color:#3e5f83!important;border-color:rgba(31,119,240,.18)!important;box-shadow:0 5px 20px rgba(39,119,225,.06)!important}
+  .hero-feature{color:#53667d!important}
+  .hero-feature b{background:linear-gradient(145deg,#edf6ff,#e3efff)!important;border-color:rgba(37,121,240,.18)!important;color:#1677f4!important;box-shadow:0 8px 22px rgba(30,113,225,.08)!important}
+  .secondary-btn{background:#fff!important;color:#24364d!important;border-color:rgba(31,61,94,.14)!important;box-shadow:0 8px 22px rgba(34,63,96,.06)!important}
+  .secondary-btn:hover{background:#f5f9ff!important;border-color:rgba(31,119,240,.28)!important;color:#126fe8!important}
+  .primary-btn{color:#fff!important}
+
+  /* Section headings */
+  .section-heading h2,.reviews-heading h2{color:#14253b!important}
+  .section-heading p,.reviews-heading p{color:#6c7d92!important}
+
+  /* Certificate cards */
+  .cards-grid.certs .product-card,
+  .product-card{
+    background:linear-gradient(145deg,#ffffff 0%,#f7faff 100%)!important;
+    color:#17263b!important;
+    border:1px solid rgba(33,66,103,.12)!important;
+    box-shadow:0 14px 38px rgba(37,65,96,.08),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  }
+  .product-card:hover{border-color:rgba(35,121,239,.34)!important;box-shadow:0 20px 46px rgba(34,75,120,.11)!important}
+  .product-card.featured{border-color:rgba(22,116,242,.55)!important;box-shadow:0 16px 45px rgba(28,115,235,.13)!important}
+  .product-card h3{color:#17263b!important;text-shadow:none!important}
+  .product-desc{color:#62748a!important}
+  .product-card ul,.product-card li{color:#566a81!important}
+  .product-card li:before{color:#1d7af3!important}
+  .price{color:#14263e!important}
+  .product-icon{background:linear-gradient(145deg,#eef7ff,#e4f0ff)!important;color:#1478f5!important;border-color:rgba(41,125,240,.18)!important}
+  .product-icon.purple,.icon-super{background:linear-gradient(145deg,#f3ecff,#ebe1ff)!important;color:#7640d5!important;border-color:rgba(118,64,213,.16)!important}
+  .popular{background:linear-gradient(135deg,#268aff,#0869f1)!important;color:#fff!important;box-shadow:0 6px 18px rgba(18,108,239,.18)!important}
+  .card-btn{background:linear-gradient(135deg,#edf5ff,#e7f1ff)!important;color:#126fdc!important;border-color:rgba(30,119,239,.17)!important}
+  .card-btn:hover{background:linear-gradient(135deg,#2589ff,#0864ee)!important;color:#fff!important}
+
+  /* Benefits */
+  .benefits{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(244,248,253,.98))!important;color:#17263b!important;border-color:rgba(33,66,103,.10)!important;box-shadow:0 18px 55px rgba(37,65,96,.07)!important}
+  .benefit{border-right-color:rgba(33,66,103,.08)!important}
+  .benefit h3{color:#17263b!important}.benefit p{color:#64768c!important}
+  .benefit-icon{background:linear-gradient(145deg,#eef7ff,#e5f0ff)!important;color:#1779f3!important;border-color:rgba(39,126,240,.18)!important}
+  .step-item b{color:#1a2b42!important}.step-item small{color:#718198!important}
+  .step-item>span{background:#edf6ff!important;color:#1678f5!important;border-color:rgba(24,120,255,.3)!important}
+  .steps i{color:#7ba8d9!important}
+  .help-card{background:linear-gradient(145deg,#edf7ff,#e8f2fd)!important;border-color:rgba(42,125,240,.18)!important;box-shadow:0 12px 30px rgba(34,93,155,.06)!important}
+  .help-card b{color:#18304c!important}.help-card p{color:#65788f!important}
+
+  /* Reviews */
+  .reviews-row .review,.review{background:linear-gradient(145deg,#ffffff,#f6f9fd)!important;color:#17263b!important;border-color:rgba(34,67,103,.11)!important;box-shadow:0 12px 32px rgba(37,65,96,.07)!important}
+  .reviews-row .review p,.review p,.review-text{color:#586c83!important}
+  .reviews-row .review-top b,.review-name,.review-top b{color:#1a2b42!important}
+  .reviews-row .review-top small,.review-meta{color:#8391a3!important}
+  .app-tags span{background:#edf5ff!important;border-color:rgba(39,126,240,.14)!important;color:#2775c9!important}
+  .reviews-marquee:before{background:linear-gradient(90deg,#f5f8fc 10%,rgba(245,248,252,0))!important}
+  .reviews-marquee:after{background:linear-gradient(270deg,#f5f8fc 10%,rgba(245,248,252,0))!important}
+
+  /* FAQ */
+  .faq-list details,.faq-item{background:rgba(255,255,255,.94)!important;color:#23364e!important;border-color:rgba(34,67,103,.11)!important;box-shadow:0 8px 25px rgba(35,64,96,.045)!important}
+  .faq-list summary,.faq-question{color:#20344c!important}
+  .faq-list details p,.faq-answer{color:#60748b!important}
+  .faq-buy-btn{background:#edf5ff!important;color:#176fd2!important;border-color:rgba(37,121,240,.17)!important}
+
+  /* Footer */
+  .site-footer{background:rgba(235,241,248,.82)!important;border-top-color:rgba(34,64,97,.09)!important}
+  .footer-brand b{color:#17263b!important}.footer-brand small{color:#718198!important}
+  .footer-nav,.footer-warranty-btn{color:#60748b!important}.footer-nav a:hover,.footer-warranty-btn:hover{color:#1473eb!important}
+  .footer-bottom{color:#718095!important;border-top-color:rgba(34,64,97,.08)!important}
+
+  /* Warranty / purchase modals */
+  .modal,.info-modal{background:rgba(35,53,75,.30)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important}
+  .modal-content,.info-modal-content,.warranty-modal-content{background:linear-gradient(145deg,#ffffff,#f7faff)!important;color:#51657d!important;border-color:rgba(34,67,103,.12)!important;box-shadow:0 25px 80px rgba(20,42,70,.22)!important}
+  .warranty-text,.warranty-text p,.warranty-text li{color:#5b6e84!important}
+  .warranty-text strong{color:#182a41!important}.warranty-text em{color:#347bd1!important}.warranty-text a{color:#176fd2!important}
+}
+
+/* v68 — slightly slower review roulette */
+.row-one{animation-duration:68s !important}
+.row-two{animation-duration:74s !important}
+@media(max-width:700px), (max-device-width:700px){
+  .row-one{animation-duration:56s !important}
+  .row-two{animation-duration:62s !important}
+}
+
+/* v70 — larger readable text + truly seamless review roulette */
+.product-desc{font-size:13px!important;line-height:1.5!important}
+.product-card ul{font-size:12px!important;line-height:1.45!important}
+.review p,.reviews-row .review p{font-size:13px!important;line-height:1.55!important}
+.faq-list details p{font-size:12px!important;line-height:1.55!important}
+.benefit p{font-size:12px!important;line-height:1.45!important}
+.step-item small{font-size:10px!important}
+.help-card p{font-size:10px!important;line-height:1.5!important}
+.footer-brand small{font-size:9px!important}
+.footer-nav{font-size:10px!important}
+.footer-bottom{font-size:9px!important}
+.warranty-text{font-size:12px!important;line-height:1.6!important}
+
+/* The review track contains three identical sets; one full set = 1/3 of track. */
+@keyframes reviewRowLeftV70{from{transform:translateX(0)}to{transform:translateX(-33.333333%)} }
+@keyframes reviewRowRightV70{from{transform:translateX(-33.333333%)}to{transform:translateX(0)} }
+.reviews-row.row-one{animation-name:reviewRowLeftV70!important;animation-timing-function:linear!important}
+.reviews-row.row-two{animation-name:reviewRowRightV70!important;animation-timing-function:linear!important}
+.reviews-marquee{overflow:hidden!important}
+@media(max-width:700px), (max-device-width:700px){
+  .product-desc{font-size:13px!important}
+  .product-card ul{font-size:12px!important}
+  .review p,.reviews-row .review p{font-size:13px!important;line-height:1.55!important}
+  .faq-list details p{font-size:12px!important}
+}
+
+/* v71 — tighter review cards + larger readable text */
+.row-two .review{width:max-content!important;flex-basis:auto!important;min-width:220px!important;max-width:340px!important;min-height:0!important}
+.row-two .review p{min-height:0!important}
+.product-desc{font-size:15px!important;line-height:1.55!important}
+.product-card ul{font-size:14px!important;line-height:1.55!important}
+.benefit p{font-size:14px!important;line-height:1.5!important}
+.step-item small{font-size:12px!important}
+.help-card p{font-size:12px!important;line-height:1.55!important}
+.footer-brand small{font-size:11px!important}
+.footer-nav{font-size:12px!important}
+.footer-bottom{font-size:11px!important}
+.faq-list details p{font-size:14px!important;line-height:1.6!important}
+.warranty-text{font-size:14px!important;line-height:1.65!important}
+.reviews-row .review p{font-size:15px!important;line-height:1.6!important}
+.reviews-row .review-top b{font-size:14px!important}
+.reviews-row .review-top small{font-size:11px!important}
+.app-tags span{font-size:11px!important}
+@media(max-width:700px),(max-device-width:700px){
+  .product-desc{font-size:16px!important}
+  .product-card ul{font-size:15px!important;line-height:1.6!important}
+  .benefit p{font-size:15px!important}
+  .step-item small{font-size:13px!important}
+  .help-card p{font-size:13px!important}
+  .footer-brand small{font-size:12px!important}
+  .footer-nav{font-size:13px!important}
+  .footer-bottom{font-size:12px!important}
+  .faq-list details p{font-size:15px!important;line-height:1.65!important}
+  .warranty-text{font-size:15px!important;line-height:1.7!important}
+  .reviews-row .review p{font-size:15px!important;line-height:1.6!important}
+  .reviews-row .review-top b{font-size:15px!important}
+  .reviews-row .review-top small{font-size:12px!important}
+  .app-tags span{font-size:12px!important}
+  .row-two .review{min-width:210px!important;max-width:calc(100vw - 54px)!important}
+}
+
+/* v72 — review cards sized to content + readability for benefits/how/FAQ */
+.reviews-row{align-items:flex-start!important}
+.row-two .review{height:auto!important;align-self:flex-start!important;min-height:0!important;width:290px!important;flex:0 0 290px!important}
+.row-two .review p{min-height:0!important;height:auto!important}
+.benefit h3{font-size:16px!important;line-height:1.25!important}
+.benefit p{font-size:16px!important;line-height:1.55!important;max-width:190px!important}
+.how-main .section-heading p{font-size:16px!important;line-height:1.55!important}
+.step-item b{font-size:14px!important}
+.step-item small{font-size:13px!important;line-height:1.45!important}
+.faq-list summary,.faq-question{font-size:15px!important}
+.faq-list details p,.faq-answer{font-size:16px!important;line-height:1.65!important}
+@media(max-width:700px),(max-device-width:700px){
+  .row-two .review{width:285px!important;flex-basis:285px!important;min-width:285px!important;max-width:285px!important}
+  .benefit h3{font-size:18px!important}
+  .benefit p{font-size:17px!important;line-height:1.6!important;max-width:none!important}
+  .how-main .section-heading p{font-size:18px!important;line-height:1.6!important}
+  .step-item b{font-size:15px!important}
+  .step-item small{font-size:14px!important;line-height:1.5!important}
+  .faq-list summary,.faq-question{font-size:16px!important}
+  .faq-list details p,.faq-answer{font-size:17px!important;line-height:1.7!important}
+}
+
+/* v73 — mobile-first readability: benefits / installation / FAQ */
+@media (max-width:700px),(max-device-width:700px){
+  /* Keep certificate cards unchanged; enlarge only the requested content blocks. */
+  .benefit h3{font-size:19px!important;line-height:1.28!important}
+  .benefit p{font-size:18px!important;line-height:1.62!important;max-width:none!important;letter-spacing:.05px!important}
+  .how-main .section-heading h2{font-size:26px!important;line-height:1.18!important}
+  .how-main .section-heading p{font-size:19px!important;line-height:1.62!important}
+  .step-item b{font-size:16px!important;line-height:1.35!important}
+  .step-item small{font-size:15px!important;line-height:1.55!important}
+  .faq-list summary,.faq-question{font-size:17px!important;line-height:1.4!important}
+  .faq-list details p,.faq-answer{font-size:18px!important;line-height:1.72!important}
+}
+
+/* v74 — balanced mobile typography + uniform review cards */
+/* Reviews: return to the compact, uniform-card feel of v63. */
+.reviews-row .review{
+  width:290px!important;
+  flex:0 0 290px!important;
+  min-height:210px!important;
+  height:210px!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+.reviews-row .review p{
+  min-height:0!important;
+  height:auto!important;
+  overflow:hidden!important;
+}
+.row-two .review{
+  width:290px!important;
+  flex:0 0 290px!important;
+  min-width:290px!important;
+  max-width:290px!important;
+  min-height:210px!important;
+  height:210px!important;
+}
+
+/* Keep the requested content readable without making it oversized. */
+.benefit h3{font-size:16px!important;line-height:1.3!important}
+.benefit p{font-size:15px!important;line-height:1.52!important;max-width:200px!important}
+.how-main .section-heading h2{font-size:25px!important;line-height:1.2!important}
+.how-main .section-heading p{font-size:16px!important;line-height:1.55!important}
+.step-item b{font-size:14px!important;line-height:1.35!important}
+.step-item small{font-size:13px!important;line-height:1.5!important}
+.faq-list summary,.faq-question{font-size:15px!important;line-height:1.4!important}
+.faq-list details p,.faq-answer{font-size:15px!important;line-height:1.6!important}
+
+@media(max-width:700px),(max-device-width:700px){
+  /* Balanced mobile sizes — comfortable to read, but still visually compact. */
+  .benefit h3{font-size:17px!important;line-height:1.3!important}
+  .benefit p{font-size:16px!important;line-height:1.55!important;max-width:none!important}
+  .how-main .section-heading h2{font-size:25px!important;line-height:1.2!important}
+  .how-main .section-heading p{font-size:17px!important;line-height:1.55!important}
+  .step-item b{font-size:15px!important;line-height:1.35!important}
+  .step-item small{font-size:14px!important;line-height:1.5!important}
+  .faq-list summary,.faq-question{font-size:16px!important;line-height:1.4!important}
+  .faq-list details p,.faq-answer{font-size:16px!important;line-height:1.62!important}
+
+  /* Same review card dimensions in both marquee rows, like the earlier layout. */
+  .reviews-row .review,
+  .row-two .review{
+    width:285px!important;
+    flex:0 0 285px!important;
+    min-width:285px!important;
+    max-width:285px!important;
+    min-height:220px!important;
+    height:220px!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+  }
+  .reviews-row .review p{font-size:15px!important;line-height:1.55!important}
+}
+
+/* v75 — iOS-safe review roulette: JS-driven, no disappearing marquee layers */
+.reviews-marquee{overflow:hidden!important;contain:layout paint!important}
+.reviews-row{
+  animation:none!important;
+  will-change:transform;
+  transform:translate3d(0,0,0);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.reviews-row .review{flex:0 0 285px!important;width:285px!important;min-width:285px!important;max-width:285px!important;height:220px!important;min-height:220px!important;box-sizing:border-box!important}
+@media(max-width:700px),(max-device-width:700px){
+  .reviews-row .review{flex:0 0 285px!important;width:285px!important;min-width:285px!important;max-width:285px!important;height:220px!important;min-height:220px!important}
 }
-
-
