@@ -15,9 +15,6 @@
   <div class="bg-glow bg-glow-1"></div>
   <div class="bg-glow bg-glow-2"></div>
 
-  <!-- Subtle seasonal effects -->
-  <canvas id="ipaworldSnowCanvas" aria-hidden="true"></canvas>
-
   <header class="site-header">
     <div class="holiday-garland" aria-hidden="true">
       <svg viewBox="0 0 1440 44" preserveAspectRatio="none" focusable="false">
@@ -352,69 +349,91 @@
     }
   </script>
 
-
+  <!-- Lightweight floating Christmas decorations -->
+  <div id="ipaworld-holiday-floats" aria-hidden="true">
+    <svg class="holiday-sprite santa-sleigh" viewBox="0 0 360 150">
+      <g fill="none" stroke="#f4c66a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M35 105 Q88 130 158 112 L248 112 Q282 111 299 91"/>
+        <path d="M53 119 Q94 145 172 130 L260 130"/>
+      </g>
+      <path d="M84 91 Q112 58 165 73 L224 86 Q245 92 254 110 L120 110 Q91 109 84 91Z" fill="#b92335" stroke="#f5d6a0" stroke-width="4"/>
+      <path d="M112 76 Q132 42 167 49 Q188 53 198 82Z" fill="#d73543"/>
+      <circle cx="170" cy="39" r="20" fill="#f3c6a5"/>
+      <path d="M149 35 Q151 7 180 13 Q200 17 194 40 Q176 28 149 35Z" fill="#f4f1e8"/>
+      <circle cx="164" cy="39" r="2.8" fill="#372b2a"/><circle cx="179" cy="39" r="2.8" fill="#372b2a"/>
+      <path d="M163 49 Q173 57 184 48" fill="none" stroke="#9d3e3b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M143 55 Q128 63 139 78 L154 76 L159 58Z" fill="#fff3df"/>
+      <path d="M197 62 Q213 57 221 74 L208 87 L194 76Z" fill="#fff3df"/>
+      <g fill="#8b4e2d" stroke="#e9c18b" stroke-width="3">
+        <ellipse cx="46" cy="66" rx="17" ry="23" transform="rotate(-25 46 66)"/>
+        <ellipse cx="25" cy="48" rx="9" ry="14" transform="rotate(-35 25 48)"/>
+        <ellipse cx="63" cy="42" rx="9" ry="14" transform="rotate(30 63 42)"/>
+        <ellipse cx="38" cy="93" rx="8" ry="13" transform="rotate(-15 38 93)"/>
+      </g>
+      <path d="M33 42 L23 20 M58 37 L70 17 M25 20 L15 16 M70 17 L81 12" stroke="#e7b46b" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="40" cy="61" r="3" fill="#fff"/><circle cx="54" cy="68" r="3" fill="#fff"/>
+      <path d="M31 78 Q44 86 58 77" stroke="#f0d4a0" stroke-width="3" fill="none"/>
+      <path d="M244 77 Q267 58 288 75 Q300 85 290 99" fill="none" stroke="#f6d5a4" stroke-width="5"/>
+      <g fill="#f8d16c"><circle cx="265" cy="67" r="4"/><circle cx="282" cy="71" r="4"/><circle cx="296" cy="86" r="4"/></g>
+    </svg>
+    <svg class="holiday-sprite gingerbread" viewBox="0 0 100 120">
+      <path d="M31 24 Q20 10 12 23 Q5 37 22 43 L16 61 Q4 79 17 91 Q28 101 40 87 L50 78 L60 87 Q73 101 84 91 Q97 79 84 61 L78 43 Q95 37 88 23 Q80 10 69 24 L58 36 L50 29 L42 36Z" fill="#a95e32" stroke="#f6d6a3" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="37" cy="48" r="4" fill="#fff6df"/><circle cx="64" cy="48" r="4" fill="#fff6df"/>
+      <path d="M39 64 Q50 75 62 64" fill="none" stroke="#fff6df" stroke-width="4" stroke-linecap="round"/>
+      <path d="M22 78 L34 84 M66 84 L79 78" stroke="#e64d58" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="50" cy="88" r="3" fill="#69c98b"/>
+    </svg>
+    <svg class="holiday-sprite candy-cane" viewBox="0 0 90 120">
+      <path d="M27 105 V42 Q27 9 55 10 Q82 11 76 42 Q73 57 56 57" fill="none" stroke="#fff7ec" stroke-width="22" stroke-linecap="round"/>
+      <path d="M27 105 V42 Q27 9 55 10 Q82 11 76 42 Q73 57 56 57" fill="none" stroke="#e94453" stroke-width="9" stroke-linecap="round" stroke-dasharray="17 17"/>
+      <path d="M27 105 V42 Q27 9 55 10 Q82 11 76 42 Q73 57 56 57" fill="none" stroke="#fff7ec" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </svg>
+    <svg class="holiday-sprite lollipop" viewBox="0 0 100 130">
+      <path d="M49 61 L53 123" stroke="#e8d6bd" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="48" cy="43" r="34" fill="#f7f0e5" stroke="#fff" stroke-width="4"/>
+      <path d="M48 9 A34 34 0 0 1 81 43 L48 43Z M48 43 L48 77 A34 34 0 0 1 14 43Z" fill="#e84b5c"/>
+      <path d="M27 19 Q44 5 61 14 M20 52 Q31 70 48 76 M58 12 Q78 24 80 43" fill="none" stroke="#e84b5c" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+  </div>
 
 
   <script>
   (() => {
-    const canvas = document.getElementById('ipaworldSnowCanvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
-
-    let width = 0, height = 0, flakes = [], last = 0;
-    const amount = () => Math.min(230, Math.max(100, Math.round(width * height / 6500)));
-
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      canvas.style.width = width + 'px';
-      canvas.style.height = height + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = amount();
-      flakes = Array.from({length:n}, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 0.8 + Math.random() * 2.5,
-        speed: 35 + Math.random() * 85,
-        drift: -18 + Math.random() * 36,
-        phase: Math.random() * Math.PI * 2,
-        opacity: 0.45 + Math.random() * 0.55
-      }));
+    const layer = document.getElementById('ipaworld-holiday-floats');
+    if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const types = ['santa-sleigh', 'gingerbread', 'candy-cane', 'lollipop'];
+    const templates = {};
+    layer.querySelectorAll('.holiday-sprite').forEach(node => {
+      templates[node.classList[1]] = node;
+    });
+    let active = 0;
+    function launch() {
+      if (active >= 2 || document.hidden) return;
+      const type = types[Math.floor(Math.random() * types.length)];
+      const original = templates[type];
+      if (!original) return;
+      const item = original.cloneNode(true);
+      const reverse = Math.random() > 0.5;
+      const duration = type === 'santa-sleigh' ? 18 + Math.random() * 8 : 13 + Math.random() * 8;
+      item.classList.add('holiday-fly');
+      if (reverse) item.classList.add('reverse');
+      item.style.top = (12 + Math.random() * 70) + 'vh';
+      item.style.setProperty('--fly-duration', duration + 's');
+      item.style.setProperty('--fly-drift', (-45 + Math.random() * 90) + 'px');
+      item.style.setProperty('--fly-opacity', (0.72 + Math.random() * 0.23).toFixed(2));
+      if (type === 'santa-sleigh' && reverse) item.style.transform = 'scaleX(-1)';
+      layer.appendChild(item);
+      active++;
+      item.addEventListener('animationend', () => {
+        item.remove();
+        active = Math.max(0, active - 1);
+      }, {once:true});
     }
-
-    function frame(time) {
-      const dt = Math.min((time - (last || time)) / 1000, 0.04);
-      last = time;
-      ctx.clearRect(0, 0, width, height);
-      for (const f of flakes) {
-        f.phase += dt * 0.7;
-        f.y += f.speed * dt;
-        f.x += (f.drift + Math.sin(f.phase) * 13) * dt;
-        if (f.y > height + 8) {
-          f.y = -8;
-          f.x = Math.random() * width;
-        }
-        if (f.x < -10) f.x = width + 5;
-        if (f.x > width + 10) f.x = -5;
-
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
-        ctx.shadowColor = 'rgba(220,238,255,.75)';
-        ctx.shadowBlur = f.r > 2 ? 5 : 2;
-        ctx.fill();
-      }
-      ctx.shadowBlur = 0;
-      requestAnimationFrame(frame);
+    function schedule() {
+      launch();
+      window.setTimeout(schedule, 6500 + Math.random() * 6500);
     }
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    requestAnimationFrame(frame);
+    window.setTimeout(schedule, 2500);
   })();
   </script>
 
