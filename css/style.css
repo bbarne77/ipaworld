@@ -1718,3 +1718,41 @@ body.modal-open{overflow:hidden;}
   #ipaworld-holiday-floats .holiday-fly{animation:none!important;display:none!important}
   .site-header .garland-bulbs circle{animation:none!important}
 }
+
+
+/* Garland belongs in the highlighted gap below the header, not above the logo. */
+.site-header > .holiday-garland{display:none!important}
+.hero{position:relative!important}
+.hero > .holiday-garland{
+  position:absolute!important;
+  display:block!important;
+  top:2px!important;
+  left:0!important;
+  width:100%!important;
+  height:48px!important;
+  z-index:5!important;
+  pointer-events:none!important;
+  overflow:visible!important;
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,.4))!important;
+}
+.hero > .holiday-garland svg{width:100%!important;height:100%!important;overflow:visible!important}
+.hero > .holiday-garland .garland-wire{
+  fill:none!important;
+  stroke:rgba(110,145,185,.75)!important;
+  stroke-width:2.2px!important;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important;
+}
+.hero > .holiday-garland .garland-bulbs circle{
+  opacity:1!important;
+  stroke:rgba(255,255,255,.98)!important;
+  stroke-width:1.6px!important;
+  filter:drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor)!important;
+  animation:ipaworldFestiveGlow 1.5s ease-in-out infinite alternate!important;
+}
+.hero > .holiday-garland .garland-bulbs circle:nth-child(4n+1){fill:#ff4058!important;color:#ff4058!important;animation-delay:-.2s!important}
+.hero > .holiday-garland .garland-bulbs circle:nth-child(4n+2){fill:#43e58b!important;color:#43e58b!important;animation-delay:-.8s!important}
+.hero > .holiday-garland .garland-bulbs circle:nth-child(4n+3){fill:#ffd45e!important;color:#ffd45e!important;animation-delay:-1.25s!important}
+.hero > .holiday-garland .garland-bulbs circle:nth-child(4n){fill:#66bdff!important;color:#66bdff!important;animation-delay:-.55s!important}
+@media(max-width:700px){
+  .hero > .holiday-garland{top:0!important;height:52px!important}
+}
