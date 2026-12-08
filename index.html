@@ -31,7 +31,6 @@
       <nav class="desktop-nav">
         <a href="#certificates" onclick="switchMode('certs', 'certificates'); return false;">Сертификаты</a>
         <a href="#vpn" onclick="switchMode('vpn'); return false;">VPN</a>
-        <a href="#faq" onclick="switchMode('certs', 'faq'); return false;">FAQ</a>
         <a href="#reviews" onclick="switchMode('certs', 'reviews'); return false;">Отзывы</a>
         <button type="button" class="warranty-header-btn warranty-open-btn">Условия гарантии</button>
       </nav>
@@ -41,7 +40,6 @@
       <div class="mobile-menu-panel">
         <a href="#certificates" onclick="switchMode('certs', 'certificates'); closeMobileMenu(); return false;">Сертификаты <span>→</span></a>
         <a href="#vpn" onclick="switchMode('vpn'); closeMobileMenu(); return false;">VPN <span>→</span></a>
-        <a href="#faq" onclick="switchMode('certs', 'faq'); closeMobileMenu(); return false;">FAQ <span>→</span></a>
         <a href="#reviews" onclick="switchMode('certs', 'reviews'); closeMobileMenu(); return false;">Отзывы <span>→</span></a>
         <button type="button" class="mobile-menu-warranty warranty-open-btn" onclick="closeMobileMenu();">Условия гарантии <span>→</span></button>
       </div>
@@ -261,17 +259,6 @@
         </div>
         <a class="outline-btn" href="https://t.me/IPAworldGroup/13" target="_blank" rel="noopener">Посмотреть все отзывы →</a>
       </div>
-      <div class="faq-block" id="faq">
-        <div class="section-heading"><h2>Частые вопросы</h2><p>Ответы на главные вопросы.</p></div>
-        <div class="faq-list">
-          <details><summary>Что такое сертификат? <span>+</span></summary><p>Сертификат позволяет подписывать и устанавливать приложения на iPhone/iPad.</p><a href="#certificates" class="faq-buy-btn" onclick="switchMode('certs', 'certificates'); return false;">Купить сертификат <span>→</span></a></details>
-          <details><summary>На сколько он выдаётся? <span>+</span></summary><p>Все сертификаты выдаются на год (330–365 дней).</p></details>
-          <details><summary>Какие устройства поддерживаются? <span>+</span></summary><p>Поддерживаются iPhone и iPad на совместимых версиях iOS/iPadOS.</p></details>
-          <details><summary>Сколько приложений можно установить? <span>+</span></summary><p>Любое количество приложений (IPA-файлов).</p></details>
-          <details><summary>Что делать, если сертификат отозвали? <span>+</span></summary><p>Напишите в поддержку — мы поможем разобраться в ситуации согласно условиям гарантии.</p></details>
-          <details><summary>Можно ли установить банковские приложения? <span>+</span></summary><p>Да, если конкретное приложение доступно в совместимом IPA-формате.</p></details>
-        </div>
-      </div>
     </section>
 
   <div class="modal" id="buyModal" aria-hidden="true">
@@ -299,7 +286,7 @@
     </div>
   </div>
 
-  <footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><img src="https://raw.githubusercontent.com/viibbee/Info/main/IMG_5409.PNG" alt=""><div><b>iPAWORLD</b><small>Больше, чем просто сертификаты.</small></div></div><div class="footer-nav"><a href="#certificates" onclick="switchMode('certs', 'certificates'); return false;">Сертификаты</a><a href="#vpn" onclick="switchMode('vpn'); return false;">VPN</a><a href="#faq" onclick="switchMode('certs', 'faq'); return false;">FAQ</a><a href="#reviews" onclick="switchMode('certs', 'reviews'); return false;">Отзывы</a><button type="button" id="openWarrantyBtn" class="footer-warranty-btn">Условия гарантии</button></div><a class="telegram-top" href="https://t.me/bbarne77" target="_blank" rel="noopener">➤&nbsp; Написать в Telegram</a></div><div class="footer-bottom"><span>© 2026 iPAWORLD. Все права защищены.</span><span>Сделано с ❤️ для наших клиентов.</span></div></footer>
+  <footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><img src="https://raw.githubusercontent.com/viibbee/Info/main/IMG_5409.PNG" alt=""><div><b>iPAWORLD</b><small>Больше, чем просто сертификаты.</small></div></div><div class="footer-nav"><a href="#certificates" onclick="switchMode('certs', 'certificates'); return false;">Сертификаты</a><a href="#vpn" onclick="switchMode('vpn'); return false;">VPN</a><a href="#reviews" onclick="switchMode('certs', 'reviews'); return false;">Отзывы</a><button type="button" id="openWarrantyBtn" class="footer-warranty-btn">Условия гарантии</button></div><a class="telegram-top" href="https://t.me/bbarne77" target="_blank" rel="noopener">➤&nbsp; Написать в Telegram</a></div><div class="footer-bottom"><span>© 2026 iPAWORLD. Все права защищены.</span><span>Сделано с ❤️ для наших клиентов.</span></div></footer>
 
   <script>
     function switchMode(mode, targetId) {
